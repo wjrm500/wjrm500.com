@@ -1,0 +1,21 @@
+---
+import Piece from './Piece.astro';
+import { projectStyle, type Project } from '../lib';
+
+interface Props {
+  projects: Project[];
+}
+const { projects } = Astro.props;
+---
+
+<ul class="tiles">
+  {projects.map((p) => (
+    <li>
+      <a href={`/apps/${p.id}`} style={projectStyle(p)}>
+        <Piece id={p.id} />
+        <h3>{p.data.name}</h3>
+        <p>{p.data.line}</p>
+      </a>
+    </li>
+  ))}
+</ul>

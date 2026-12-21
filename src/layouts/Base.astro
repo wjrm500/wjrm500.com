@@ -1,29 +1,34 @@
 ---
-import '@fontsource-variable/fraunces';
-import '@fontsource-variable/source-serif-4';
-import '@fontsource-variable/source-serif-4/wght-italic.css';
-import 'katex/dist/katex.min.css';
+import '@fontsource/caprasimo/latin.css';
+import '@fontsource-variable/atkinson-hyperlegible-next';
+import '@fontsource-variable/atkinson-hyperlegible-next/wght-italic.css';
 import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import shareCard from '../assets/share-card.png';
 import { SITE_TITLE, SITE_DESCRIPTION } from '../lib';
 
 interface Props {
   title?: string;
   description?: string;
   image?: string;
-  /** Lists of cards want more room than a column of prose. */
-  wide?: boolean;
+  /** Pages made of full-width bands lay themselves out; the rest get a column of prose. */
+  bands?: boolean;
+  /** Colours for a page whose header should match what sits under it (see `projectStyle`). */
+  style?: string;
 }
 
-const { title, description = SITE_DESCRIPTION, image, wide = false } = Astro.props;
+const { title, description = SITE_DESCRIPTION, image, bands = false, style } = Astro.props;
+// Shown when a link is pasted into a chat. A screenshot of the home page, retaken by hand.
+const share = image ?? (await getImage({ src: shareCard, width: 1200, format: 'jpeg' })).src;
 const fullTitle = title ? `${title} – ${SITE_TITLE}` : SITE_TITLE;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const nav = [
+  { href: '/apps', label: 'Projects' },
   { href: '/articles', label: 'Articles' },
-  { href: '/apps', label: 'Apps' },
-  { href: '/developer-story', label: 'Developer story' },
+  { href: '/developer-story', label: 'Story' },
   { href: '/links', label: 'Links' },
 ];
-const path = Astro.url.pathname;
+const path = Astro.url.pathname.replace(/\.html$/, '');
 ---
 
 <!doctype html>
@@ -37,23 +42,20 @@ const path = Astro.url.pathname;
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href="/feed.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#fbf8f3" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#121316" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffc933" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#241a45" media="(prefers-color-scheme: dark)" />
     <meta property="og:site_name" content={SITE_TITLE} />
     <meta property="og:title" content={title ?? SITE_TITLE} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    {image && <meta property="og:image" content={new URL(image, Astro.site)} />}
-    <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
+    <meta property="og:image" content={new URL(share, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
-  <body>
+  <body style={style}>
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-header">
-      <div class="wrap wrap-wide">
-        <a class="site-title" href="/">
-          <span class="logo" aria-hidden="true">WM</span>
-          <span>{SITE_TITLE}</span>
-        </a>
+      <div class="wide">
+        <a class="wordmark" href="/" aria-label="Will May, home">Will May</a>
         <nav aria-label="Main">
           {nav.map((n) => (
             <a href={n.href} aria-current={path === n.href || path.startsWith(n.href + '/') ? 'page' : undefined}>
@@ -63,24 +65,18 @@ const path = Astro.url.pathname;
         </nav>
       </div>
     </header>
-    <main id="main" class:list={['wrap', { 'wrap-wide': wide }]}>
+    <main id="main" class:list={{ column: !bands }}>
       <slot />
     </main>
     <footer class="site-footer">
-      <div class="wrap wrap-wide">
-        <div>
-          <a class="site-title" href="/">
-            <span class="logo" aria-hidden="true">WM</span>
-            <span>{SITE_TITLE}</span>
-          </a>
-          <p>{SITE_DESCRIPTION}.</p>
-        </div>
+      <div class="wide">
+        <p class="footer-title"><a href="/">{SITE_TITLE}</a></p>
         <nav aria-label="Elsewhere">
           <a href="https://github.com/wjrm500">GitHub</a>
           <a href="https://www.linkedin.com/in/william-may-6893371a3">LinkedIn</a>
+          <a href="mailto:wjrm500@gmail.com">Email</a>
           <a href="/feed.xml">RSS</a>
         </nav>
-        <p class="copyright">© Will May</p>
       </div>
     </footer>
   </body>

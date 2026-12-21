@@ -1,0 +1,25 @@
+---
+// One project across the full width of the page in its own colours, with something to play.
+import Piece from './Piece.astro';
+import Toy from './Toy.astro';
+import ProjectLinks from './ProjectLinks.astro';
+import { projectStyle, type Project } from '../lib';
+
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+const { name, line, playNote } = project.data;
+---
+
+<section class="band" style={projectStyle(project)}>
+  <div class="wide">
+    <div class="band-words">
+      <Piece id={project.id} />
+      <h2><a href={`/apps/${project.id}`}>{name}</a></h2>
+      <p class="line">{line}</p>
+      <ProjectLinks project={project} about />
+    </div>
+    <Toy id={project.id} name={name} note={playNote} />
+  </div>
+</section>

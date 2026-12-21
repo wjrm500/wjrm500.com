@@ -1,0 +1,121 @@
+---
+// The game piece that stands for a project. Drawn in a 100x100 box, roughly filling a circle,
+// because the pile on the home page (src/scripts/pile.ts) treats every piece as one.
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+const ink = '#20163a';
+---
+
+<svg class="piece" viewBox="0 0 100 100" aria-hidden="true" stroke={ink} stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+  {id === 'gramlet' && (
+    <>
+      <rect x="11" y="15" width="78" height="78" rx="15" fill="#149c78" />
+      <rect x="11" y="8" width="78" height="78" rx="15" fill="#2de2b0" />
+      <text x="50" y="66" class="letter">G</text>
+    </>
+  )}
+  {id === 'anagramageddon' && (
+    <>
+      <rect x="11" y="15" width="78" height="78" rx="15" fill="#c98f1c" />
+      <rect x="11" y="8" width="78" height="78" rx="15" fill="#ffc857" />
+      <text x="50" y="66" class="letter">A</text>
+    </>
+  )}
+  {id === 'terraken' && (
+    <>
+      <circle cx="50" cy="50" r="45" fill="#57b8e6" />
+      <g stroke-width="2.5" fill="#4fae5c">
+        <path d="M15 26C24 14 36 9 46 9c4 5-3 9-1 14 4 5 1 10-6 10-3 5 3 9-2 14-7 3-12-3-17-8-3-4-6-8-5-13Z" />
+        <path d="M33 56c8-3 17 0 21 6 2 7-6 11-7 18-1 6-3 9-6 9-5-6-4-13-8-19-3-5-4-11 0-14Z" />
+        <path d="M66 27c6-7 13-6 19-1 7 9 10 19 8 29-6 3-8-3-13-4-6 1-7 8-12 6-6-3-4-10-7-15 0-6 1-11 5-15Z" />
+      </g>
+      <path d="M21 71c9 11 20 16 34 15" fill="none" stroke="#fff" stroke-width="4" opacity=".55" />
+      <circle cx="50" cy="50" r="45" fill="none" />
+    </>
+  )}
+  {id === 'hobkin' && (
+    <>
+      <path d="M8 76h84v7c0 6-4 10-10 10H18c-6 0-10-4-10-10Z" fill="#c9a577" />
+      <path d="M12 76C12 45 28 28 50 28s38 17 38 48Z" fill="#3f6289" />
+      <path d="M25 61c3-11 8-17 16-20" fill="none" stroke="#b9d0ea" stroke-width="5" />
+      <rect x="44" y="18" width="12" height="11" fill="#f6ad2c" />
+      <rect x="36" y="7" width="28" height="12" rx="6" fill="#ecd286" />
+    </>
+  )}
+  {id === 'soccer-simulation' && (
+    <>
+      <circle cx="50" cy="50" r="45" fill="#fff" />
+      <g fill={ink} stroke-width="3">
+        <path d="m50 33 16 12-6 19H40l-6-19Z" />
+        <path d="M50 5c7 0 13 1 18 4L50 19 32 9c5-3 11-4 18-4ZM92 34c4 12 4 22 0 33L80 57l3-20ZM8 34c-4 12-4 22 0 33l12-10-3-20ZM76 86c-8 6-15 9-25 9l3-14 17-7ZM24 86c8 6 15 9 25 9l-3-14-17-7Z" />
+        <path d="M50 33V19M66 45l17-8M60 64l11 10M40 64 29 74M34 45l-17-8" fill="none" />
+      </g>
+      <circle cx="50" cy="50" r="45" fill="none" />
+    </>
+  )}
+  {id === 'wordlewise' && (
+    <>
+      <rect x="10" y="10" width="80" height="80" rx="13" fill="#fff" />
+      <g stroke-width="2.5">
+        {['#b9bcc6', '#ffd257', '#b9bcc6', '#ffd257', '#46a861', '#b9bcc6', '#46a861', '#46a861', '#46a861'].map((fill, i) => (
+          <rect x={18 + (i % 3) * 22.5} y={18 + Math.floor(i / 3) * 22.5} width="19" height="19" rx="3.5" fill={fill} />
+        ))}
+      </g>
+    </>
+  )}
+  {id === 'streetscape' && (
+    <>
+      <circle cx="50" cy="50" r="45" fill="#6fdc6f" />
+      <g fill="none" stroke-linecap="butt">
+        <path d="M7 38 33 45 50 6M33 45l5 24-18 14M38 69l30 6 5 14M68 75l4-30 21-9M72 45 53 28" stroke="#3a2fc4" stroke-width="5" />
+        <path d="M22 86C36 66 50 62 58 44S74 16 80 17" stroke="#e8332a" stroke-width="8" />
+      </g>
+      <circle cx="50" cy="50" r="45" fill="none" />
+    </>
+  )}
+  {id === 'eraken' && (
+    <>
+      <path d="M27 14h46c0 20-7 27-17 36 10 9 17 16 17 36H27c0-20 7-27 17-36-10-9-17-16-17-36Z" fill="#fff3d6" />
+      <path d="M34 28h32c-3 8-9 13-16 19-7-6-13-11-16-19ZM31 84c2-12 10-15 19-20 9 5 17 8 19 20Z" fill="#e23d2e" stroke="none" />
+      <path d="M50 47v18" stroke="#e23d2e" />
+      <rect x="18" y="5" width="64" height="12" rx="6" fill="#e23d2e" />
+      <rect x="18" y="83" width="64" height="12" rx="6" fill="#e23d2e" />
+    </>
+  )}
+  {id === 'pawnfork' && (
+    <>
+      <path d="M39 42h22c0 16 4 25 14 34H25c10-9 14-18 14-34Z" fill="#c98b4e" />
+      <rect x="30" y="37" width="40" height="10" rx="5" fill="#e2ab6c" />
+      <circle cx="50" cy="23" r="17" fill="#e2ab6c" />
+      <path d="M17 95v-7c0-8 6-13 13-13h40c7 0 13 5 13 13v7Z" fill="#e2ab6c" />
+      <path d="M42 20c1-4 4-6 7-7" fill="none" stroke="#fff3df" stroke-width="4" />
+    </>
+  )}
+  {id === 'catan' && (
+    <>
+      <path d="m50 4 40 23v46L50 96 10 73V27Z" fill="#e8743b" />
+      <g stroke-width="2.5" fill="#ffe58a">
+        {[[50, 0], [30, -14], [70, 14]].map(([x, turn]) => (
+          <g transform={`rotate(${turn} ${x} 76)`}>
+            <path d={`M${x} 78V34`} />
+            {[34, 44, 54].map((y) => (
+              <>
+                <ellipse cx={x! - 5} cy={y + 3} rx="3.5" ry="6.5" transform={`rotate(-32 ${x! - 5} ${y + 3})`} />
+                <ellipse cx={x! + 5} cy={y + 3} rx="3.5" ry="6.5" transform={`rotate(32 ${x! + 5} ${y + 3})`} />
+              </>
+            ))}
+            <ellipse cx={x} cy="28" rx="3.5" ry="6.5" />
+          </g>
+        ))}
+      </g>
+    </>
+  )}
+  {id === 'planit' && (
+    <>
+      <path d="M50 96C30 71 17 57 17 38a33 33 0 0 1 66 0c0 19-13 33-33 58Z" fill="#ffb35c" />
+      <circle cx="50" cy="38" r="13" fill="#fff" />
+    </>
+  )}
+</svg>

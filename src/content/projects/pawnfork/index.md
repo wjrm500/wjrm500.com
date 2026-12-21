@@ -1,0 +1,21 @@
+---
+name: Pawnfork
+line: An app for memorising chess openings.
+order: 8
+status: download
+years: '2022'
+url: /wp-content/uploads/2022/08/Pawnfork.zip
+urlLabel: Download Pawnfork (zip)
+colours: { ground: '#6b4a2f', ink: '#fff6e6', accent: '#f0d2a0', onAccent: '#33200f' }
+playNote: Four openings. Each answer is the move the Stockfish chess engine likes best.
+shots:
+  - { src: ./pawnfork.png, alt: Pawnfork }
+posts:
+  - optimise-your-chess-opening-play-with-the-help-of-my-new-app
+  - 6-talking-points-from-pawnfork
+---
+
+Another Tkinter app, this one rather simpler in conception and execution, but a labour of love nonetheless. The flow is simple:
+
+1.  Generate batches of flashcards – select which opening you want to study, which colour you want to play as, how deep into the position you want to look, and how much variation you want to consider in your opponent’s play
+2.  Study those flashcards – you will be presented with relevant chess positions and asked to find the optimal move (according to the Stockfish chess engine) in each of those positions

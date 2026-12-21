@@ -11,6 +11,19 @@ export async function getPosts(): Promise<Post[]> {
   return posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }
 
+export type Project = CollectionEntry<'projects'>;
+
+export async function getProjects(): Promise<Project[]> {
+  return (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+}
+
+/** Projects with a playable version, found by file name. */
+const toys = Object.keys(import.meta.glob('./toys/*.ts'));
+export const hasToy = (id: string) => toys.includes(`./toys/${id}.ts`);
+
+export const projectStyle = ({ data: { colours: c } }: Project) =>
+  `--ground:${c.ground};--on-ground:${c.ink};--pop:${c.accent};--on-pop:${c.onAccent}`;
+
 /** The WordPress permalink shape: /2025/12/20/slug */
 export function postUrl(post: Post): string {
   const d = post.data.date;
