@@ -741,6 +741,7 @@ main:has(> .who:last-child, > .next-project:last-child) + .site-footer {
 
 /* Posts */
 .post h1 {
+  overflow-wrap: anywhere;
   margin: 0 0 1rem;
   font-size: clamp(2.2rem, 1.6rem + 2.6vw, 3.5rem);
   line-height: 1.06;
