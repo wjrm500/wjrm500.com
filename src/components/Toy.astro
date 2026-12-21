@@ -1,0 +1,36 @@
+---
+// A small playable version of a project, built from src/toys/<id>.ts. The apps themselves can't be
+// embedded: they send X-Frame-Options.
+import '../styles/toys.css';
+
+interface Props {
+  id: string;
+  name: string;
+  note?: string;
+}
+const { id, name, note } = Astro.props;
+---
+
+<section class="toy" aria-label={`A small ${name} to play with`}>
+  <div class="toy-body" data-toy={id}>
+    <noscript><p>This needs JavaScript to run.</p></noscript>
+  </div>
+  {note && <p class="toy-note">{note}</p>}
+</section>
+
+<script>
+  const toys = import.meta.glob<{ default: (el: HTMLElement) => void }>('../toys/*.ts');
+  // Some carry a word list or a map, so each loads only as it is about to be seen.
+  const near = new IntersectionObserver(
+    (entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        near.unobserve(target);
+        const el = target as HTMLElement;
+        void toys[`../toys/${el.dataset.toy}.ts`]?.().then((toy) => toy.default(el));
+      }
+    },
+    { rootMargin: '500px' },
+  );
+  document.querySelectorAll('[data-toy]').forEach((el) => near.observe(el));
+</script>

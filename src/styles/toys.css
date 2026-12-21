@@ -1,0 +1,598 @@
+/* The small playable versions. They sit straight on their project's colours. */
+.toy {
+  min-width: 0;
+}
+.toy-body {
+  position: relative;
+}
+.toy button,
+.toy input {
+  font-family: var(--body);
+  color: inherit;
+}
+.toy button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.toy button:disabled {
+  cursor: default;
+}
+.toy button.toy-go {
+  color: var(--on-pop);
+}
+.toy [hidden] {
+  display: none !important;
+}
+.toy-status {
+  min-height: 3em;
+  margin: 0 0 0.6rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.toy-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.4rem;
+}
+.toy button.toy-quiet {
+  min-height: 3rem;
+  padding: 0.5rem 1rem;
+  border: 2px solid;
+  border-radius: 0.8rem;
+  background: none;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+.toy-note,
+.toy-small {
+  margin: 1rem 0 0;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+/* Room kept for each toy while it loads, so nothing below it jumps. */
+.toy-body {
+  min-height: var(--room-phone, 0);
+}
+@media (min-width: 900px) {
+  .toy-body {
+    min-height: var(--room, 0);
+  }
+}
+[data-toy='gramlet'] {
+  --room-phone: 39rem;
+  --room: 25rem;
+}
+[data-toy='terraken'] {
+  --room-phone: 33rem;
+  --room: 45rem;
+}
+[data-toy='hobkin'] {
+  --room-phone: 29rem;
+  --room: 31rem;
+}
+[data-toy='streetscape'] {
+  --room-phone: 44rem;
+  --room: 22rem;
+}
+[data-toy='soccer-simulation'] {
+  --room-phone: 32rem;
+  --room: 32rem;
+}
+[data-toy='wordlewise'] {
+  --room-phone: 28rem;
+  --room: 28rem;
+}
+[data-toy='eraken'] {
+  --room-phone: 21rem;
+  --room: 21rem;
+}
+[data-toy='pawnfork'] {
+  --room-phone: 30rem;
+  --room: 42rem;
+}
+[data-toy='catan'] {
+  --room-phone: 26rem;
+  --room: 39rem;
+}
+
+/* Gramlet */
+.g-table {
+  display: grid;
+  gap: 1rem 1.75rem;
+}
+.g-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.4rem;
+}
+.g-grid button {
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 0.7rem;
+  background: #2a2a40;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+.g-grid .fog {
+  background: #1b1b2d;
+}
+.g-grid .open {
+  background: #3d3d5c;
+}
+.g-grid .open:hover {
+  background: #55557d;
+}
+.g-grid .mine {
+  background: var(--pop);
+  color: var(--on-pop);
+}
+.g-side {
+  min-height: 12rem;
+}
+.g-rules {
+  margin: 0;
+  padding-left: 1.2rem;
+  line-height: 1.45;
+}
+.g-rules li + li {
+  margin-top: 0.5rem;
+}
+.g-word {
+  min-height: 3.2rem;
+  margin: 0 0 0.6rem;
+  border-bottom: 3px solid var(--pop);
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.g-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.9rem;
+}
+.g-bank button {
+  width: 3rem;
+  height: 3rem;
+  border: 0;
+  border-radius: 0.6rem;
+  background: var(--pop);
+  color: var(--on-pop);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+.g-bank button:disabled {
+  opacity: 0.35;
+}
+.g-played {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.g-played b {
+  margin-left: 0.4rem;
+  color: var(--pop);
+}
+@media (min-width: 600px) {
+  .g-table {
+    grid-template-columns: 1.6fr 1fr;
+  }
+}
+
+/* Terraken */
+.t-top {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.t-dots {
+  display: flex;
+  gap: 0.45rem;
+}
+.t-dots i {
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 2px solid var(--on-ground);
+  border-radius: 50%;
+}
+.t-dots .now {
+  background: var(--on-ground);
+}
+.t-dots .yes {
+  background: #2f9e5f;
+}
+.t-dots .no {
+  background: #e0523a;
+}
+.t-stage {
+  margin-bottom: 1rem;
+}
+.t-stage svg {
+  display: block;
+  width: 100%;
+  max-width: 34rem;
+  max-height: 72svh;
+}
+.t-map {
+  border-radius: 1rem;
+  background: #a9d4ea;
+}
+.t-map path {
+  fill: #fbf7e6;
+  stroke: #17301f;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  cursor: pointer;
+}
+.t-map path:hover {
+  fill: #ffe9a3;
+}
+.t-map path:focus-visible {
+  outline: none;
+  fill: #ffe9a3;
+  stroke-width: 5;
+}
+.t-map .yes {
+  fill: #2f9e5f;
+}
+.t-map .no {
+  fill: #e0523a;
+}
+.t-pad {
+  border-radius: 50%;
+  touch-action: none;
+  cursor: crosshair;
+}
+.t-sea {
+  fill: #a9d4ea;
+}
+.t-land {
+  fill: #fbf7e6;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+.shown .t-land {
+  opacity: 1;
+}
+.t-compass {
+  fill: #17301f;
+  font: 700 17px var(--body);
+  text-anchor: middle;
+}
+.t-aim,
+.t-true {
+  stroke: #e0523a;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.t-true {
+  stroke: #1f6b47;
+}
+.t-home {
+  fill: #17301f;
+}
+.t-place {
+  fill: #1f6b47;
+  stroke: #fff;
+  stroke-width: 2;
+}
+
+/* Hobkin */
+.h-table {
+  display: grid;
+  justify-items: center;
+}
+.toy .h-bell {
+  width: min(100%, 25rem);
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+.h-bell svg {
+  display: block;
+  width: 100%;
+}
+.hb-move {
+  transform-origin: 360px 510px;
+  transition: transform 0.12s;
+}
+.h-bell:active .hb-move {
+  transform: scaleY(0.96);
+}
+.hb-glow {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.hb-stem {
+  opacity: 0.35;
+}
+.h-bell[data-state='on'] :is(.hb-glow, .hb-stem) {
+  opacity: 1;
+}
+.h-hint {
+  display: block;
+  padding-top: 0.25rem;
+}
+.h-talk {
+  width: min(100%, 30rem);
+  min-height: 9.5rem;
+  padding-top: 1rem;
+}
+.h-talk p {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+.h-guest {
+  opacity: 0.75;
+}
+.h-reply {
+  margin-top: 0.6rem !important;
+  font-weight: 600;
+}
+
+/* Streetscape */
+.s-table {
+  display: grid;
+  gap: 1.25rem 2rem;
+}
+.s-table img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 3px solid var(--on-ground);
+  border-radius: 1rem;
+}
+.s-options,
+.e-pair {
+  display: grid;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+.toy :is(.s-options, .e-pair) button {
+  min-height: 3.2rem;
+  padding: 0.6rem 1rem;
+  border: 2px solid var(--on-ground);
+  border-radius: 0.8rem;
+  background: #fff;
+  color: #20163a;
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: left;
+}
+.toy :is(.s-options, .e-pair) .yes {
+  background: #14613a;
+  color: #fff;
+}
+.toy :is(.s-options, .e-pair) .no {
+  background: #8f1d10;
+  color: #fff;
+}
+@media (min-width: 600px) {
+  .s-table {
+    grid-template-columns: 1.15fr 1fr;
+  }
+}
+
+/* Soccer Simulation */
+.f-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.4rem 0.75rem;
+  margin-bottom: 1.25rem;
+}
+.f-form label {
+  grid-column: 1 / -1;
+  font-weight: 600;
+}
+.toy .f-form input {
+  min-width: 0;
+  min-height: 3rem;
+  padding: 0.4rem 0.9rem;
+  border: 2px solid;
+  border-radius: 0.8rem;
+  background: none;
+  font-size: 1.1rem;
+}
+.f-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.f-table :is(th, td) {
+  padding: 0.35rem 0.4rem;
+  text-align: right;
+}
+.f-table :is(th, td):nth-child(2) {
+  width: 60%;
+  text-align: left;
+}
+.f-table .mine {
+  background: var(--pop);
+  color: var(--on-pop);
+  font-weight: 700;
+}
+.toy-body[data-toy='soccer-simulation'] .toy-status {
+  min-height: 1.6em;
+}
+
+/* WordleWise */
+.w-keys {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.4rem;
+}
+.toy .w-keys button {
+  min-height: 3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.6rem;
+  background: #fff;
+  color: #1c2440;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.toy .w-keys button:disabled {
+  opacity: 0.4;
+}
+.w-chart {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.5rem;
+  margin: 1.5rem 0 0.75rem;
+}
+.w-day {
+  text-align: center;
+}
+.w-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 11rem;
+  border-bottom: 2px solid #fff;
+}
+.w-bars b {
+  flex: 1;
+  min-width: 0;
+  border-radius: 0.3rem 0.3rem 0 0;
+  font-size: 1rem;
+  transition: height 0.3s;
+}
+.you {
+  background: #ffd257;
+  color: #1c2440;
+}
+.them {
+  background: #16315f;
+  color: #fff;
+}
+.w-key i {
+  display: inline-block;
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 0.2rem;
+  margin-left: 0.75rem;
+}
+.w-key i:first-child {
+  margin-left: 0;
+}
+
+/* Eraken */
+.toy .e-pair button {
+  min-height: 6.5rem;
+  font-size: 1.35rem;
+}
+.e-pair span {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+@media (min-width: 600px) {
+  .e-pair {
+    grid-template-columns: 1fr 1fr;
+  }
+  .toy .e-pair button {
+    min-height: 13rem;
+  }
+}
+
+/* Pawnfork */
+.p-board {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  max-width: 34rem;
+  margin-bottom: 1rem;
+  border: 4px solid #33200f;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  container-type: inline-size;
+}
+.toy .p-board button {
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: #f3dcb6;
+  font: 10.5cqw/1 'Segoe UI Symbol', 'Noto Sans Symbols2', 'DejaVu Sans', sans-serif;
+  color: #20120a;
+}
+.toy .p-board .dark {
+  background: #b98452;
+}
+.toy .p-board .white {
+  color: #fff;
+  text-shadow:
+    0 0 2px #20120a,
+    0 0 2px #20120a,
+    0 0 2px #20120a;
+}
+.toy .p-board .from {
+  background: #ffd257;
+}
+.toy .p-board .last {
+  background: #7fbf6a;
+}
+
+/* Catan */
+.c-board {
+  display: block;
+  width: 100%;
+  max-width: 36rem;
+}
+.c-hex polygon {
+  stroke: #f6e3b0;
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+.c-hex text {
+  text-anchor: middle;
+  font: 600 11px var(--body);
+  fill: #20163a;
+}
+.c-hex circle {
+  fill: #fff6dd;
+}
+.c-hex .c-token {
+  font: 700 15px var(--body);
+}
+.c-hex .hot {
+  fill: #c02417;
+}
+.wood polygon { fill: #4f9a55; }
+.wheat polygon { fill: #f4c33a; }
+.sheep polygon { fill: #a9d967; }
+.brick polygon { fill: #e08158; }
+.ore polygon { fill: #b3b9c9; }
+.desert polygon { fill: #e8d3a0; }
+.c-hex {
+  transition: opacity 0.2s;
+}
+.rolled .c-hex:not(.hit) {
+  opacity: 0.45;
+}
+.c-line {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.5rem;
+}
+.c-line .toy-status {
+  min-height: 0;
+  margin: 0;
+}
+.c-dice {
+  font-size: 2.6rem;
+  line-height: 1;
+}
