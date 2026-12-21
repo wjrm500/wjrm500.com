@@ -44,7 +44,20 @@ The post will appear at `/YYYY/MM/DD/my-new-post`, using the UTC date. Images ar
 
 Drafts show up in `npm run dev` but are left out of the built site.
 
-Pages that aren't posts (Apps, Links, Developer story, Catan, and the home page intro) live in `src/content/pages/<slug>/index.md` and are served at `/<slug>`.
+Pages that aren't posts (Links, Developer story, Catan) live in `src/content/pages/<slug>/index.md` and are served at `/<slug>`. The home page's words are in `src/content/pages/home/`: `welcome.md` near the top, `who.md` at the bottom.
+
+## Projects
+
+Each project is a folder in `src/content/projects/`, served at `/apps/<folder name>`. The front matter holds its name, one-line description, link, dates, colours, screenshots and the posts about it; the text below is the description on its page. `order` decides where it comes: the first three get a full-width band on the home page.
+
+A project has two more parts, both found by folder name:
+
+- **A piece**, drawn in `src/components/Piece.astro`. It's the project's icon, and it goes in the pile on the home page that you can pick up and throw.
+- **A toy**, in `src/toys/<folder name>.ts`: a small version to play on the page. It exports one function that fills an element. Leave the file out and the page just has no toy.
+
+Only public things go here. The repository is public too, so a private app shouldn't be in a comment either.
+
+The toys use some outside data, stored in `src/toys/`: map outlines from [Natural Earth](https://www.naturalearthdata.com) (public domain), a word list for Gramlet's eight small boards (cut down from the `word-list` npm package), and six images made by Streetscape from [OpenStreetMap](https://www.openstreetmap.org/copyright) data, which has to be credited wherever they appear.
 
 ## Running it
 

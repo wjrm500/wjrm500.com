@@ -21,13 +21,16 @@ when it was asked for.
 ## The site
 
 Static Astro blog. Content is Markdown in `src/content/` (README.md, "Writing a post"); the site
-code is `src/pages`, `src/layouts`, `src/components`, `src/lib.ts` and `src/styles/global.css`.
+code is `src/pages`, `src/layouts`, `src/components`, `src/lib.ts` and `src/styles/`. Projects,
+their pieces and their toys are in README.md, "Projects".
 
 - Post URLs are `/YYYY/MM/DD/<folder name>` from the `date` front matter (UTC). Changing a
   published post's date or folder name moves its URL: add a redirect in `docker/nginx.conf`.
   `npm run check:urls` fails if you don't.
 - Images live next to the post that uses them and are referenced relatively (`./image.png`) so
   Astro optimises them. Only non-image downloads go in `public/`.
+- The site and the repository are public. A project behind a password, or built for family, is not
+  listed, linked or mentioned anywhere in either.
 - An image line followed by an `_italic_` line in the same paragraph becomes a figure with a
   caption (`src/plugins/rehype-figure.mjs`).
 - `docker/nginx.conf` is the container's nginx; TLS and the domain are handled by the host nginx
