@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectTiles from '../components/ProjectTiles.astro';
+import { getProjects } from '../lib';
+
+const projects = await getProjects();
+const groups = [
+  { status: 'live', title: 'Live now' },
+  { status: 'download', title: 'To download' },
+  { status: 'retired', title: 'Retired' },
+] as const;
+---
+
+<Base title="Projects" description="Apps and games made by Will May, with small versions to play with." bands>
+  <div class="wide">
+    <h1 class="page-title">Projects</h1>
+    <p class="page-intro">The older projects were written by hand, before tools like ChatGPT and Claude. The newer ones are built with AI. Each one says which, and its page tells you how it was made.</p>
+    {groups.map(({ status, title }) => (
+      <section class="block">
+        <h2>{title}</h2>
+        <ProjectTiles projects={projects.filter((p) => p.data.status === status)} />
+      </section>
+    ))}
+  </div>
+</Base>

@@ -1,34 +1,19 @@
 ---
-import { Image } from 'astro:assets';
 import { postUrl, formatDate, readingTime, type Post } from '../lib';
 
 interface Props {
   posts: Post[];
-  /** Give the first post a wide card of its own. */
-  feature?: boolean;
+  heading?: 'h2' | 'h3';
 }
-const { posts, feature = false } = Astro.props;
+const { posts, heading: Heading = 'h2' } = Astro.props;
 ---
 
-<ul class:list={['post-grid', { 'has-feature': feature }]}>
-  {posts.map((post, i) => (
+<ul class="posts">
+  {posts.map((post) => (
     <li>
-      <a class="post-card" href={postUrl(post)}>
-        <div class="post-card-image">
-          {post.data.cover ? (
-            <Image src={post.data.cover} alt="" width={i === 0 && feature ? 960 : 640} loading={i < 3 ? 'eager' : 'lazy'} />
-          ) : (
-            <span class="placeholder" aria-hidden="true">{post.data.title.charAt(0)}</span>
-          )}
-        </div>
-        <div class="post-card-body">
-          <p class="meta">
-            <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
-            <span> · {readingTime(post)} min read</span>
-          </p>
-          <h2>{post.data.title}</h2>
-          {post.data.description && <p class="excerpt">{post.data.description}</p>}
-        </div>
+      <a href={postUrl(post)}>
+        <Heading>{post.data.title}</Heading>
+        <p><time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time> · {readingTime(post)} min read</p>
       </a>
     </li>
   ))}

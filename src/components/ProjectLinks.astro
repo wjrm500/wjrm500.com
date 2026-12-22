@@ -1,0 +1,19 @@
+---
+import type { Project } from '../lib';
+
+interface Props {
+  project: Project;
+  /** Link to the project's own page as well as to the thing itself. */
+  about?: boolean;
+}
+const { project, about = false } = Astro.props;
+const { name, url, urlLabel, more } = project.data;
+---
+
+{(url || about) && (
+  <p class="links">
+    {url && <a class="button" href={url}>{urlLabel ?? `Open ${name}`}</a>}
+    {about && <a href={`/apps/${project.id}`}>About {name}</a>}
+    {!about && more.map((m) => <a href={m.url}>{m.label}</a>)}
+  </p>
+)}

@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+<defs><linearGradient id="marling-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6ff5d2"/><stop offset="1" stop-color="#1fc496"/></linearGradient></defs>
+<ellipse cx="120" cy="226" rx="66" ry="8" fill="#000000" opacity="0.28"/>
+<g>
+<path d="M166 170 C188 182 212 174 213 154 C214 140 198 134 192 144 C187 153 196 161 203 155" stroke="#0f0f1a" stroke-width="12" stroke-linecap="round" fill="none"/>
+<path d="M166 170 C188 182 212 174 213 154 C214 140 198 134 192 144 C187 153 196 161 203 155" stroke="#3ee8b9" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+</g>
+<g>
+<path d="M92 182 L95 210 L111 210 L113 182 Z" fill="#17a881" stroke="#0f0f1a" stroke-width="4.5" stroke-linejoin="round"/>
+<path d="M114 213 Q114 203 104 203 L90 203 Q74 203 72 213 Q71 221 80 221 L108 221 Q114 221 114 213 Z" fill="#17a881" stroke="#0f0f1a" stroke-width="4.5" stroke-linejoin="round"/>
+<path d="M81 213 Q80 217 82 221 M89 211 Q88 216 90 221" stroke="#0f0f1a" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+<path d="M84 207 L100 207" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.35"/>
+</g>
+<g>
+<path d="M148 182 L145 210 L129 210 L127 182 Z" fill="#17a881" stroke="#0f0f1a" stroke-width="4.5" stroke-linejoin="round"/>
+<path d="M126 213 Q126 203 136 203 L150 203 Q166 203 168 213 Q169 221 160 221 L132 221 Q126 221 126 213 Z" fill="#17a881" stroke="#0f0f1a" stroke-width="4.5" stroke-linejoin="round"/>
+<path d="M159 213 Q160 217 158 221 M151 211 Q152 216 150 221" stroke="#0f0f1a" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+<path d="M140 207 L156 207" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.35"/>
+</g>
+<g>
+<path d="M96 56 C84 52 78 40 86 33 C94 27 101 37 94 41" stroke="#0f0f1a" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M96 56 C84 52 78 40 86 33 C94 27 101 37 94 41" stroke="#f2bf3a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M85 38 Q88 34 92 34" stroke="#fff6cf" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+</g>
+<g transform="translate(240 0) scale(-1 1)">
+<path d="M96 56 C84 52 78 40 86 33 C94 27 101 37 94 41" stroke="#0f0f1a" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M96 56 C84 52 78 40 86 33 C94 27 101 37 94 41" stroke="#f2bf3a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M85 38 Q88 34 92 34" stroke="#fff6cf" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+</g>
+<g>
+<path d="M70 102 C52 92 32 84 14 82 C24 102 44 118 68 126 Z" fill="#22c99b" stroke="#0f0f1a" stroke-width="4.5" stroke-linejoin="round"/>
+<path d="M66 106 C54 100 40 94 28 93 C36 105 50 113 66 119 Z" fill="#0f8a68"/>
+</g>
+<g>
+<path d="M170 102 C188 92 208 84 226 82 C216 102 196 118 172 126 Z" fill="#22c99b" stroke="#0f0f1a" stroke-width="4.5" stroke-linejoin="round"/>
+<path d="M174 106 C186 100 200 94 212 93 C204 105 190 113 174 119 Z" fill="#0f8a68"/>
+</g>
+<g>
+<path d="M80 128 Q40 138 60 160" stroke="#0f0f1a" stroke-width="15" stroke-linecap="round" fill="none"/>
+<path d="M80 128 Q40 138 60 160" stroke="#3ee8b9" stroke-width="8" stroke-linecap="round" fill="none"/>
+<g transform="translate(60 160) rotate(137.7)"><ellipse cx="-8.5" cy="-5" rx="5" ry="4" transform="rotate(35 -8.5 -5)" fill="#3ee8b9" stroke="#0f0f1a" stroke-width="3.5"/><ellipse cx="0" cy="-9" rx="10" ry="10.5" fill="#3ee8b9" stroke="#0f0f1a" stroke-width="4.5"/><path d="M-3.5 -18.5 L-3.5 -13 M3.5 -18.5 L3.5 -13" stroke="#0f0f1a" stroke-width="2.4" stroke-linecap="round"/></g>
+</g>
+<g>
+<path d="M160 122 Q198 118 202 94" stroke="#0f0f1a" stroke-width="15" stroke-linecap="round" fill="none"/>
+<path d="M160 122 Q198 118 202 94" stroke="#3ee8b9" stroke-width="8" stroke-linecap="round" fill="none"/>
+<g transform="translate(202 94) rotate(9.5)"><ellipse cx="-8.5" cy="-5" rx="5" ry="4" transform="rotate(35 -8.5 -5)" fill="#3ee8b9" stroke="#0f0f1a" stroke-width="3.5"/><ellipse cx="0" cy="-9" rx="10" ry="10.5" fill="#3ee8b9" stroke="#0f0f1a" stroke-width="4.5"/><path d="M-3.5 -18.5 L-3.5 -13 M3.5 -18.5 L3.5 -13" stroke="#0f0f1a" stroke-width="2.4" stroke-linecap="round"/></g>
+</g>
+<path d="M68 82 Q68 62 88 62 L152 62 Q172 62 172 82 L176 170 Q176 190 156 190 L84 190 Q64 190 64 170 Z" fill="#0f8a68" stroke="#0f0f1a" stroke-width="4.5" stroke-linejoin="round"/>
+<path d="M68 72 Q68 52 88 52 L152 52 Q172 52 172 72 L176 160 Q176 180 156 180 L84 180 Q64 180 64 160 Z" fill="url(#marling-body)" stroke="#0f0f1a" stroke-width="4.5" stroke-linejoin="round"/>
+<rect x="84" y="60" width="58" height="7" rx="3.5" fill="#ffffff" opacity="0.45"/>
+<circle cx="152" cy="63.5" r="3.5" fill="#ffffff" opacity="0.45"/>
+<g class="mood happy">
+<ellipse cx="100" cy="110" rx="15" ry="17" fill="#fff" stroke="#0f0f1a" stroke-width="4.5"/>
+<circle cx="101" cy="114" r="9" fill="#0f0f1a"/>
+<circle cx="104" cy="110" r="3.1" fill="#fff"/>
+<circle cx="98" cy="118" r="1.6" fill="#fff"/>
+<ellipse cx="140" cy="110" rx="15" ry="17" fill="#fff" stroke="#0f0f1a" stroke-width="4.5"/>
+<circle cx="141" cy="114" r="9" fill="#0f0f1a"/>
+<circle cx="144" cy="110" r="3.1" fill="#fff"/>
+<circle cx="138" cy="118" r="1.6" fill="#fff"/>
+<path d="M88 87 Q100 81 112 87" stroke="#0f0f1a" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+<path d="M128 87 Q140 81 152 87" stroke="#0f0f1a" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+<path d="M104.0 140 Q120.0 158 136.0 140" stroke="#0f0f1a" stroke-width="5" stroke-linecap="round" fill="none"/>
+</g>
+<g class="mood point">
+<ellipse cx="100" cy="110" rx="15" ry="17" fill="#fff" stroke="#0f0f1a" stroke-width="4.5"/>
+<circle cx="105" cy="118" r="9" fill="#0f0f1a"/>
+<circle cx="108" cy="114" r="3.1" fill="#fff"/>
+<circle cx="102" cy="122" r="1.6" fill="#fff"/>
+<ellipse cx="140" cy="110" rx="15" ry="17" fill="#fff" stroke="#0f0f1a" stroke-width="4.5"/>
+<circle cx="145" cy="118" r="9" fill="#0f0f1a"/>
+<circle cx="148" cy="114" r="3.1" fill="#fff"/>
+<circle cx="142" cy="122" r="1.6" fill="#fff"/>
+<path d="M88 87 Q100 81 112 87" stroke="#0f0f1a" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+<path d="M128 87 Q140 81 152 87" stroke="#0f0f1a" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+<path d="M104.0 140 Q120.0 158 136.0 140" stroke="#0f0f1a" stroke-width="5" stroke-linecap="round" fill="none"/>
+</g>
+<g class="mood cheer">
+<path d="M88 114 Q100 98 112 114" stroke="#0f0f1a" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+<path d="M128 114 Q140 98 152 114" stroke="#0f0f1a" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+<ellipse cx="82" cy="138" rx="8" ry="6" fill="#ff5c84" opacity=".8"/>
+<ellipse cx="158" cy="138" rx="8" ry="6" fill="#ff5c84" opacity=".8"/>
+<path d="M102.0 136 Q120.0 174 138.0 136 Z" fill="#7a2a3c" stroke="#0f0f1a" stroke-width="4.5" stroke-linejoin="round"/>
+<clipPath id="marling-grin">
+<path d="M102.0 136 Q120.0 174 138.0 136 Z"/>
+</clipPath>
+<g clip-path="url(#marling-grin)">
+<ellipse cx="120.0" cy="156" rx="11" ry="6" fill="#ff8fab"/>
+</g>
+</g>
+<g class="mood wow">
+<ellipse cx="100" cy="110" rx="15" ry="17" fill="#fff" stroke="#0f0f1a" stroke-width="4.5"/>
+<circle cx="101" cy="112" r="9" fill="#0f0f1a"/>
+<circle cx="104" cy="108" r="3.1" fill="#fff"/>
+<circle cx="98" cy="116" r="1.6" fill="#fff"/>
+<ellipse cx="140" cy="110" rx="15" ry="17" fill="#fff" stroke="#0f0f1a" stroke-width="4.5"/>
+<circle cx="141" cy="112" r="9" fill="#0f0f1a"/>
+<circle cx="144" cy="108" r="3.1" fill="#fff"/>
+<circle cx="138" cy="116" r="1.6" fill="#fff"/>
+<path d="M88 83 Q100 73 112 81" stroke="#0f0f1a" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+<path d="M128 81 Q140 73 152 83" stroke="#0f0f1a" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+<ellipse cx="120.0" cy="146" rx="8" ry="10" fill="#7a2a3c" stroke="#0f0f1a" stroke-width="4.5"/>
+</g>
+<g class="mood think">
+<ellipse cx="100" cy="110" rx="15" ry="17" fill="#fff" stroke="#0f0f1a" stroke-width="4.5"/>
+<circle cx="104" cy="107" r="9" fill="#0f0f1a"/>
+<circle cx="107" cy="103" r="3.1" fill="#fff"/>
+<circle cx="101" cy="111" r="1.6" fill="#fff"/>
+<ellipse cx="140" cy="110" rx="15" ry="17" fill="#fff" stroke="#0f0f1a" stroke-width="4.5"/>
+<circle cx="144" cy="107" r="9" fill="#0f0f1a"/>
+<circle cx="147" cy="103" r="3.1" fill="#fff"/>
+<circle cx="141" cy="111" r="1.6" fill="#fff"/>
+<path d="M88 89 Q100 85 112 89" stroke="#0f0f1a" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+<path d="M128 83 Q140 75 152 81" stroke="#0f0f1a" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+<path d="M108.0 145 Q120.0 141 134.0 147" stroke="#0f0f1a" stroke-width="5" stroke-linecap="round" fill="none"/>
+</g>
+</svg>

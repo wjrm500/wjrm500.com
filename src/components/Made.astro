@@ -1,0 +1,9 @@
+---
+// Whether a project was built before AI coding tools or with them, as a small label.
+interface Props {
+  made: string;
+}
+const { made } = Astro.props;
+---
+
+<span class="made">{made}</span>

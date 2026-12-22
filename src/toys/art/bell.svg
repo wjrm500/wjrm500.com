@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="46 14 628 634">
+<defs>
+<radialGradient id="gEnamel" cx="36%" cy="24%" r="82%">
+<stop offset="0" stop-color="#7f9fc4"/><stop offset=".3" stop-color="#456890"/>
+<stop offset=".68" stop-color="#2c4766"/><stop offset="1" stop-color="#16273b"/>
+</radialGradient>
+<linearGradient id="gCollar" x1="0" x2="1">
+<stop offset="0" stop-color="#182a3f"/><stop offset=".35" stop-color="#4a6c93"/>
+<stop offset=".6" stop-color="#2f4a66"/><stop offset="1" stop-color="#14233a"/>
+</linearGradient>
+<linearGradient id="gBrassSide" x1="0" x2="1">
+<stop offset="0" stop-color="#7d5f1e"/><stop offset=".22" stop-color="#d9b85c"/>
+<stop offset=".4" stop-color="#fff3c2"/><stop offset=".58" stop-color="#cfa94a"/>
+<stop offset="1" stop-color="#6f531a"/>
+</linearGradient>
+<radialGradient id="gBrassTop" cx="38%" cy="30%" r="80%">
+<stop offset="0" stop-color="#fff6cf"/><stop offset=".45" stop-color="#dfc06a"/><stop offset="1" stop-color="#a98532"/>
+</radialGradient>
+<linearGradient id="gStem" x1="0" x2="1">
+<stop offset="0" stop-color="#f0a321"/><stop offset=".5" stop-color="#fff7de"/><stop offset="1" stop-color="#e8930c"/>
+</linearGradient>
+<radialGradient id="gHalo">
+<stop offset="0" stop-color="#ffc45c" stop-opacity=".95"/><stop offset=".4" stop-color="#f6a01e" stop-opacity=".42"/>
+<stop offset="1" stop-color="#e8930c" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="gSpill">
+<stop offset="0" stop-color="#ffcf7a" stop-opacity=".75"/><stop offset="1" stop-color="#ffb341" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="gOakSide" x1="0" x2="1">
+<stop offset="0" stop-color="#96714a"/><stop offset=".28" stop-color="#c9a577"/>
+<stop offset=".6" stop-color="#bf9a6b"/><stop offset="1" stop-color="#86623c"/>
+</linearGradient>
+<linearGradient id="gOakTop" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#e3c49a"/><stop offset="1" stop-color="#c9a273"/>
+</linearGradient>
+<linearGradient id="gCard" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#fffefa"/><stop offset="1" stop-color="#efe8d8"/>
+</linearGradient>
+<filter id="fSoft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="12"/></filter>
+<filter id="fSofter" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="22"/></filter>
+<filter id="fTight" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4"/></filter>
+<clipPath id="cTop"><ellipse cx="360" cy="520" rx="210" ry="65"/></clipPath>
+</defs>
+<ellipse cx="366" cy="604" rx="262" ry="34" fill="#1c2835" opacity=".3" filter="url(#fSofter)"/>
+<ellipse cx="360" cy="596" rx="214" ry="44" fill="#1c2835" opacity=".34" filter="url(#fSoft)"/>
+<g class="card">
+<rect x="207" y="33" width="316" height="424" rx="9" fill="#1c2835" opacity=".16" filter="url(#fTight)"/>
+<rect x="202" y="26" width="316" height="428" rx="9" fill="url(#gCard)" stroke="#d9d0bd" stroke-width="1.2"/>
+<text x="232" y="72" class="c-brand">HOBKIN</text>
+<text x="232" y="118" class="c-small">Welcome to</text>
+<text x="232" y="156" class="c-title">Rose Cottage</text>
+<rect x="232" y="176" width="46" height="2.5" rx="1.2" fill="#cfa94a"/>
+<g transform="translate(232 200)">
+<rect width="78" height="78" rx="6" fill="#fffefa" stroke="#22303c" stroke-width="2"/>
+<path fill="#22303c" d="M10 10h20v20h-20zM48 10h20v20h-20zM10 48h20v20h-20zM38 38h9v9h-9zM52 52h16v16h-16zM38 54h8v8h-8zM54 38h7v7h-7zM36 12h6v14h-6z"/>
+<path fill="#fffefa" d="M15 15h10v10h-10zM53 15h10v10h-10zM15 53h10v10h-10z"/>
+</g>
+<text x="328" y="226" class="c-body">Scan for wi-fi,</text>
+<text x="328" y="248" class="c-body">door codes</text>
+<text x="328" y="270" class="c-body">and photos.</text>
+</g>
+<path d="M150 520 V554 A210 65 0 0 0 570 554 V520 A210 65 0 0 1 150 520Z" fill="url(#gOakSide)"/>
+<ellipse cx="360" cy="520" rx="210" ry="65" fill="url(#gOakTop)"/>
+<g clip-path="url(#cTop)" fill="none" stroke="#a37d4f" stroke-width="1.1" opacity=".45">
+<path d="M130 548 Q360 596 590 544"/><path d="M130 560 Q360 606 590 556"/><path d="M130 536 Q350 588 590 530"/>
+<path d="M140 572 Q360 612 580 568"/>
+</g>
+<path d="M150 520 A210 65 0 0 0 570 520" fill="none" stroke="#f1dcbb" stroke-width="1.6" opacity=".7"/>
+<g fill="none" stroke="#6f4f2c" stroke-width="1" opacity=".11">
+<path d="M150 533 A210 65 0 0 0 570 533"/><path d="M150 544 A210 65 0 0 0 570 544"/>
+</g>
+<g clip-path="url(#cTop)"><ellipse class="gap" cx="360" cy="523" rx="191" ry="60" fill="#120d08" opacity=".62" filter="url(#fTight)"/></g>
+<g class="waves" fill="none" stroke="#e8930c" stroke-width="3" stroke-linecap="round">
+<path class="w1" d="M138 500 q-16 26 0 52"/><path class="w2" d="M112 488 q-26 38 0 76"/><path class="w3" d="M86 476 q-36 50 0 100"/>
+<path class="w1" d="M582 500 q16 26 0 52"/><path class="w2" d="M608 488 q26 38 0 76"/><path class="w3" d="M634 476 q36 50 0 100"/>
+</g>
+<g class="moving">
+<circle class="halo" cx="360" cy="346" r="104" fill="url(#gHalo)"/>
+<path d="M174 509 A186 148.5 0 0 1 546 509 A186 57.5 0 0 1 174 509Z" fill="url(#gEnamel)"/>
+<path d="M175 502 A186 57.5 0 0 0 545 502" fill="none" stroke="#0e1a29" stroke-width="2" opacity=".42"/>
+<path d="M174 509 A186 57.5 0 0 0 546 509" fill="none" stroke="#a9c2de" stroke-width="2.4" opacity=".5"/>
+<ellipse cx="282" cy="424" rx="64" ry="30" transform="rotate(-30 282 424)" fill="#fff" opacity=".2" filter="url(#fSoft)"/>
+<path d="M226 474 A150 120 0 0 1 296 392" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".26" filter="url(#fTight)"/>
+<ellipse class="spill" cx="360" cy="398" rx="120" ry="42" fill="url(#gSpill)"/>
+<path d="M321 360 V378 A39 12 0 0 0 399 378 V360Z" fill="url(#gCollar)"/>
+<ellipse cx="360" cy="360" rx="39" ry="12" fill="#35557a" stroke="#86a4c6" stroke-width="1" stroke-opacity=".6"/>
+<circle class="halo near" cx="360" cy="346" r="44" fill="url(#gHalo)"/>
+<g class="rings" fill="none" stroke="#f0a321" stroke-width="2.5">
+<ellipse class="r1" cx="360" cy="346" rx="48" ry="26"/><ellipse class="r2" cx="360" cy="346" rx="48" ry="26"/><ellipse class="r3" cx="360" cy="346" rx="48" ry="26"/>
+</g>
+<ellipse cx="360" cy="360" rx="19.5" ry="6" fill="#f6ad2c"/>
+<rect class="stem" x="340.5" y="331.5" width="39" height="28.5" fill="url(#gStem)"/>
+<path d="M324 317 V331.5 A36 11 0 0 0 396 331.5 V317Z" fill="url(#gBrassSide)"/>
+<path d="M325 331 A36 11 0 0 0 395 331" fill="none" stroke="#ffb341" stroke-width="2" opacity=".75"/>
+<ellipse cx="360" cy="317" rx="36" ry="11" fill="url(#gBrassTop)" stroke="#8f7230" stroke-width=".8"/>
+<ellipse cx="350" cy="314" rx="14" ry="3.6" fill="#fff" opacity=".5" filter="url(#fTight)"/>
+</g>
+</svg>

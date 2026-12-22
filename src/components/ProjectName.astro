@@ -1,0 +1,15 @@
+---
+// A project's name as the project itself writes it: its own lettering if it has some, or its mark
+// beside the name in its own typeface (set in src/styles/toys.css).
+import { Image } from 'astro:assets';
+import Mark from './Mark.astro';
+import type { Project } from '../lib';
+
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+const { name, wordmark } = project.data;
+---
+
+{wordmark ? <Image class="lettering" src={wordmark} alt={name} height={176} loading="eager" /> : <><Mark project={project} eager />{name}</>}

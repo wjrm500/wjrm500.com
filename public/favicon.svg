@@ -1,1 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#1f5f8b"/><text x="16" y="22" font-family="system-ui,sans-serif" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">WM</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect x="1" y="1" width="30" height="30" rx="7" fill="#ffc933" stroke="#20163a" stroke-width="2"/><path d="M6 10h5l1.6 8.5L15 10h2.6l2.4 8.5L21.5 10H26l-3.6 13h-4.300L16 16.5 14 23H9.6Z" fill="#20163a"/></svg>

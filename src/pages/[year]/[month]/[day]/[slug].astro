@@ -1,8 +1,10 @@
 ---
+import 'katex/dist/katex.min.css';
 import { Image, getImage } from 'astro:assets';
 import { render } from 'astro:content';
 import Base from '../../../../layouts/Base.astro';
-import { getPosts, postUrl, formatDate, readingTime, slugify } from '../../../../lib';
+import ProjectTiles from '../../../../components/ProjectTiles.astro';
+import { getPosts, getProjects, postUrl, formatDate, readingTime, slugify } from '../../../../lib';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -17,13 +19,14 @@ const { Content } = await render(post);
 const { title, date, updated, description, categories, cover, comments } = post.data;
 // Social cards want a plain JPEG of modest size, not the full original.
 const ogImage = cover ? (await getImage({ src: cover, width: 1200, format: 'jpeg' })).src : undefined;
+const projects = (await getProjects()).filter((p) => p.data.posts.includes(post.id));
 ---
 
 <Base title={title} description={description} image={ogImage}>
   <article class="post">
     <header>
       {categories.length > 0 && (
-        <p class="categories">
+        <p class="tags">
           {categories.map((c) => <a class="tag" href={`/category/${slugify(c)}`}>{c}</a>)}
         </p>
       )}
@@ -40,6 +43,8 @@ const ogImage = cover ? (await getImage({ src: cover, width: 1200, format: 'jpeg
     </div>
   </article>
 
+  {projects.length > 0 && <ProjectTiles projects={projects} />}
+
   {comments.length > 0 && (
     <section class="comments">
       <h2>Comments</h2>
@@ -55,7 +60,7 @@ const ogImage = cover ? (await getImage({ src: cover, width: 1200, format: 'jpeg
   <p class="feedback">Thoughts? Email me at <a href="mailto:wjrm500@gmail.com">wjrm500@gmail.com</a>.</p>
 
   <nav class="pager" aria-label="More articles">
-    {older ? <a href={postUrl(older)}><span>← Older</span>{older.data.title}</a> : <span />}
-    {newer ? <a href={postUrl(newer)}><span>Newer →</span>{newer.data.title}</a> : <span />}
+    {older ? <a href={postUrl(older)}><span>Older</span>{older.data.title}</a> : <span />}
+    {newer ? <a href={postUrl(newer)}><span>Newer</span>{newer.data.title}</a> : <span />}
   </nav>
 </Base>

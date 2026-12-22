@@ -1,0 +1,21 @@
+---
+import Mark from './Mark.astro';
+import type { Project } from '../lib';
+
+interface Props {
+  projects: Project[];
+}
+const { projects } = Astro.props;
+---
+
+<nav class="pile" aria-label="Projects">
+  {projects.map((p) => (
+    <a href={`/apps/${p.id}`} draggable="false"><Mark project={p} eager /><span>{p.data.name}</span></a>
+  ))}
+</nav>
+
+<script>
+  import { tipOut } from '../scripts/pile';
+  const pile = document.querySelector<HTMLElement>('.pile');
+  if (pile && !matchMedia('(prefers-reduced-motion: reduce)').matches) tipOut(pile);
+</script>
