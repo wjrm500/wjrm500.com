@@ -5,9 +5,11 @@ order: 3
 status: live
 years: '2026'
 url: https://hobkin.co.uk
-colours: { ground: '#f1dfbd', ink: '#1c2b3b', accent: '#2c4766', onAccent: '#ffffff' }
+mark: ./mark.webp
+colours: { ground: '#f3ede2', ink: '#14233a', accent: '#2f4a66', onAccent: '#fffdf9' }
 playNote: Example questions from Rose Cottage, Hobkin’s demo house.
-shots: []
+shots:
+  - { src: ./home.webp, alt: 'Hobkin’s home page, with its blue desk bell in front of a welcome card for Rose Cottage' }
 posts: []
 ---
 

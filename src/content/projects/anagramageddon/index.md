@@ -4,7 +4,8 @@ line: A 2-4 player, browser-based game in which players on a single device take 
 order: 10
 status: retired
 years: '2022'
-colours: { ground: '#4b3f72', ink: '#ffffff', accent: '#ffc857', onAccent: '#2a1f0a' }
+mark: ./mark.webp
+colours: { ground: '#ffffff', ink: '#111111', accent: '#ffd700', onAccent: '#111111' }
 shots:
   - { src: ./anagramageddon.png, alt: Anagramageddon }
 posts:

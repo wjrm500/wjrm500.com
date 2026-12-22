@@ -1,5 +1,6 @@
-/* A box of games: flat strong colour, dark outlines, and buttons with an edge like a counter.
-   Project colours come from each project's front matter as --ground, --on-ground, --pop, --on-pop. */
+/* A yellow tabletop for the projects to land on; everywhere else the site keeps quiet so that they
+   stand out. A project's colours come from its front matter as --ground, --on-ground, --pop and
+   --on-pop, and its type from toys.css as --name and --text. */
 :root {
   --paper: #ffffff;
   --shade: #f3f0fa;
@@ -92,9 +93,9 @@ h4 {
   text-wrap: balance;
 }
 .page-title {
-  font-size: clamp(2.7rem, 1.6rem + 5vw, 5rem);
-  line-height: 1;
-  margin: 2.5rem 0 1.5rem;
+  font-size: clamp(2.2rem, 1.7rem + 2.4vw, 3.5rem);
+  line-height: 1.05;
+  margin: 2rem 0 1.5rem;
 }
 main.column .page-title {
   margin-top: 0;
@@ -114,45 +115,30 @@ main.column .page-title {
 .skip:focus {
   left: 0.5rem;
 }
-.piece {
+/* A project's logo or object. */
+.mark {
   display: block;
-  overflow: visible;
-}
-.piece .letter {
-  font: 50px var(--display);
-  text-anchor: middle;
-  fill: #20163a;
-  stroke: none;
+  width: 4rem;
+  height: auto;
 }
 
-/* Buttons sit on an edge and go down when pressed. */
 .button,
 .toy-go {
   display: inline-flex;
   align-items: center;
-  min-height: 3rem;
-  padding: 0.55rem 1.25rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.15rem;
   border: 0;
-  border-radius: 0.8rem;
+  border-radius: var(--round, 0.6rem);
   background: var(--pop);
   color: var(--on-pop);
-  font: 600 1.075rem/1.2 var(--body);
+  font: 600 1rem/1.2 var(--text, var(--body));
   text-decoration: none;
-  box-shadow: 0 5px 0 color-mix(in srgb, var(--pop) 62%, #000);
   cursor: pointer;
-  transition:
-    transform 0.08s,
-    box-shadow 0.08s;
 }
 .button:hover,
 .toy-go:hover {
-  transform: translateY(1px);
-  box-shadow: 0 4px 0 color-mix(in srgb, var(--pop) 62%, #000);
-}
-.button:active,
-.toy-go:active {
-  transform: translateY(5px);
-  box-shadow: 0 0 0 color-mix(in srgb, var(--pop) 62%, #000);
+  background: color-mix(in srgb, var(--pop) 88%, var(--on-pop));
 }
 
 /* Header and footer. On the home page and project pages the header takes the colour below it. */
@@ -177,7 +163,7 @@ body:has(.hero) .site-header {
   text-decoration: none;
 }
 .wordmark {
-  font: clamp(1.2rem, 5.4vw, 1.35rem) / 1 var(--display);
+  font: clamp(1.15rem, 5.2vw, 1.3rem) / 1 var(--display);
   padding-block: 0.6rem;
 }
 .site-header nav {
@@ -201,8 +187,8 @@ body:has(.hero) .site-header {
   }
 }
 .site-footer {
-  margin-top: 5rem;
-  padding-block: 2.5rem;
+  margin-top: 4rem;
+  padding-block: 2rem;
   background: #20163a;
   color: #f6f1ff;
 }
@@ -221,8 +207,8 @@ main:has(> .who:last-child, > .next-project:last-child) + .site-footer {
 }
 .footer-title {
   margin: 0;
-  max-width: 14ch;
-  font: 1.35rem/1.15 var(--display);
+  max-width: 18ch;
+  font: 1.15rem/1.2 var(--display);
 }
 .footer-title a {
   text-decoration: none;
@@ -247,18 +233,18 @@ main:has(> .who:last-child, > .next-project:last-child) + .site-footer {
 }
 .hero-words {
   position: relative;
-  padding-top: clamp(0.75rem, 3vw, 2rem);
+  padding-top: clamp(0.5rem, 3vw, 2rem);
 }
 .hero h1 {
   margin: 0;
-  font-size: clamp(3.1rem, 14.6vw, 4.6rem);
-  line-height: 0.96;
+  font-size: clamp(2.4rem, 11.4vw, 3.7rem);
+  line-height: 1;
   letter-spacing: -0.01em;
 }
 .hero-words p {
-  margin: 1rem 0 0;
+  margin: 0.75rem 0 0;
   max-width: 24rem;
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   line-height: 1.35;
 }
 .pile {
@@ -277,7 +263,7 @@ main:has(> .who:last-child, > .next-project:last-child) + .site-footer {
   font-size: 0.95rem;
   line-height: 1.2;
 }
-.pile .piece {
+.pile .mark {
   width: 5rem;
   margin: 0 auto 0.4rem;
 }
@@ -287,8 +273,7 @@ main:has(> .who:last-child, > .next-project:last-child) + .site-footer {
 .pile.loose {
   position: relative;
   display: block;
-  height: max(20rem, 100svh - 27.5rem);
-  max-height: 30rem;
+  height: clamp(17rem, 100svh - 24rem, 23rem);
   margin-inline: calc(var(--gutter) * -1);
   padding: 0;
   cursor: pointer;
@@ -310,7 +295,7 @@ main:has(> .who:last-child, > .next-project:last-child) + .site-footer {
 .pile.loose a:active {
   cursor: grabbing;
 }
-.pile.loose .piece {
+.pile.loose .mark {
   width: 100%;
   margin: 0;
 }
@@ -342,20 +327,22 @@ main:has(> .who:last-child, > .next-project:last-child) + .site-footer {
     padding-right: 0;
     padding-left: max(var(--gutter), (100vw - var(--wide)) / 2);
   }
+  .pile:not(.loose) {
+    padding-right: max(var(--gutter), (100vw - var(--wide)) / 2);
+  }
   .hero-words {
-    padding-block: clamp(2rem, 8vh, 6rem) 4rem;
+    padding-block: clamp(2rem, 6vh, 4rem) 3.5rem;
   }
   .hero h1 {
-    font-size: clamp(4.2rem, 7.4vw, 7.4rem);
+    font-size: clamp(3.6rem, 5.6vw, 5.4rem);
   }
   .hero-words p {
-    margin-top: 1.5rem;
-    font-size: 1.4rem;
+    margin-top: 1.25rem;
+    font-size: 1.3rem;
   }
   .pile.loose {
     height: auto;
-    min-height: min(44rem, 100svh - 9rem);
-    max-height: none;
+    min-height: min(32rem, 100svh - 9rem);
     margin: 0;
   }
 }
@@ -363,17 +350,17 @@ main:has(> .who:last-child, > .next-project:last-child) + .site-footer {
 .welcome {
   display: grid;
   gap: 0 3.5rem;
-  padding-block: clamp(2.5rem, 7vw, 6rem);
+  padding-block: clamp(2rem, 5vw, 4rem);
 }
 .welcome p {
   margin: 0 0 1rem;
-  font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.45rem);
-  line-height: 1.5;
+  font-size: clamp(1.1rem, 1.05rem + 0.3vw, 1.25rem);
+  line-height: 1.6;
 }
 .welcome p:first-child {
-  font-size: clamp(2rem, 1.5rem + 2.4vw, 3.4rem);
+  font-size: clamp(1.7rem, 1.4rem + 1.4vw, 2.5rem);
   font-family: var(--display);
-  line-height: 1.05;
+  line-height: 1.1;
 }
 .welcome strong {
   font-weight: inherit;
@@ -393,7 +380,7 @@ main:has(> .who:last-child, > .next-project:last-child) + .site-footer {
 }
 @media (min-width: 900px) {
   .welcome {
-    grid-template: auto 1fr / 1fr minmax(0, 30rem);
+    grid-template: auto 1fr / 1fr minmax(0, 24rem);
   }
   .welcome figure {
     grid-area: 1 / 2 / span 2;
@@ -407,7 +394,7 @@ main:has(> .who:last-child, > .next-project:last-child) + .site-footer {
   }
 }
 
-/* A project across the page in its own colours. */
+/* A project across the page in its own colours and type. */
 .band {
   background: var(--ground);
   color: var(--on-ground);
@@ -415,57 +402,79 @@ main:has(> .who:last-child, > .next-project:last-child) + .site-footer {
 }
 .band .wide {
   display: grid;
-  gap: 2rem 4rem;
-  padding-block: clamp(2.75rem, 7vw, 5.5rem);
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem 4rem;
+  padding-block: clamp(2.25rem, 5vw, 4rem);
 }
-.band-words .piece {
-  width: 4.5rem;
-  margin-bottom: 1rem;
-}
-.band :is(h1, h2) {
+.band :is(h1, h2),
+.next-project b {
   margin: 0;
-  font-size: clamp(2.7rem, 1.7rem + 4.4vw, 5rem);
-  line-height: 1;
+  font: var(--name);
+  font-size: clamp(2.1rem, 1.8rem + 1.5vw, 3rem);
   overflow-wrap: break-word;
 }
-.band h2 a {
+.band :is(h1, h2 a) {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
   color: inherit;
   text-decoration: none;
 }
+.band .mark {
+  width: 1.5em;
+  flex: none;
+}
+.lettering {
+  display: block;
+  width: auto;
+  height: 1.6em;
+}
+[data-app='gramlet'] .lettering {
+  margin-left: -0.12em;
+}
+[data-app='streetscape'] .lettering {
+  height: 2.4em;
+}
+[data-app='wordlewise'] .lettering {
+  height: 1.8em;
+}
 .band .line {
-  max-width: 32rem;
-  margin: 0.9rem 0 0;
-  font-size: clamp(1.2rem, 1.1rem + 0.5vw, 1.45rem);
-  line-height: 1.4;
+  max-width: 30rem;
+  margin: 0.75rem 0 0;
+  font: 1.15rem/1.45 var(--text);
 }
 .band .years {
-  margin: 0.6rem 0 0;
+  margin: 0.35rem 0 0;
+  font: 0.95rem/1.4 var(--text);
+  opacity: 0.9;
 }
 .links {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.9rem 1.5rem;
-  margin: 1.5rem 0 0;
+  gap: 0.5rem 1.25rem;
+  margin: 1.1rem 0 0;
+  font-family: var(--text);
 }
 .links a:not(.button) {
   color: inherit;
   padding-block: 0.5rem;
 }
 .project-top .wide {
-  padding-top: 1.75rem;
+  padding-top: 1.5rem;
 }
 @media (min-width: 900px) {
   .band .wide:has(.toy) {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-    align-items: center;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    align-items: start;
   }
-  .band-words .piece {
-    width: 6.5rem;
+  .band-words {
+    position: sticky;
+    top: 2rem;
   }
 }
 .project-top + .column {
-  padding-top: 2.5rem;
+  padding-top: 2rem;
 }
 
 .shots {
@@ -478,10 +487,8 @@ main:has(> .who:last-child, > .next-project:last-child) + .site-footer {
 /* Wide and tall screenshots share a row at one height; --shape is width over height. */
 .shots img {
   flex: 0 1 auto;
-  width: auto;
+  width: min(100%, min(38rem, 80svh) * var(--shape));
   height: auto;
-  max-width: 100%;
-  max-height: min(38rem, 80svh);
   aspect-ratio: var(--shape);
   border: 1px solid var(--rule);
   border-radius: 0.75rem;
@@ -489,7 +496,7 @@ main:has(> .who:last-child, > .next-project:last-child) + .site-footer {
 
 .next-project {
   display: block;
-  margin-top: 5rem;
+  margin-top: 4rem;
   background: var(--ground);
   color: var(--on-ground);
   text-decoration: none;
@@ -497,44 +504,42 @@ main:has(> .who:last-child, > .next-project:last-child) + .site-footer {
 .next-project .wide {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
-  padding-block: 1.75rem;
+  gap: 1rem;
+  padding-block: 1.25rem;
 }
-.next-project .piece {
-  width: 4.5rem;
+.next-project .mark {
+  width: 3.5rem;
   flex: none;
-  transition: rotate 0.25s;
-}
-.next-project:hover .piece {
-  rotate: 14deg;
 }
 .next-project .wide > span {
   min-width: 0;
+  font-size: 0.95rem;
 }
 .next-project b {
-  overflow-wrap: anywhere;
   display: block;
-  font: clamp(1.5rem, 1rem + 3vw, 2.5rem) / 1.1 var(--display);
+  margin-top: 0.15rem;
+  font-size: 1.5rem;
+}
+.next-project:hover b {
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.15em;
 }
 
 .block {
-  padding-top: clamp(3rem, 7vw, 5rem);
+  padding-top: clamp(2.5rem, 5vw, 4rem);
 }
 .wide > .block {
   padding-inline: 0;
   padding-top: 0;
-  margin-bottom: 3.5rem;
+  margin-bottom: 3rem;
 }
 .block > h2 {
-  margin: 0 0 1.25rem;
-  font-size: clamp(2rem, 1.5rem + 2.2vw, 3.2rem);
-}
-.wide > .block > h2 {
-  font-size: 1.7rem;
+  margin: 0 0 1rem;
+  font-size: clamp(1.6rem, 1.4rem + 1vw, 2.2rem);
 }
 .onward {
-  margin: 1.5rem 0 0;
-  font-size: 1.15rem;
+  margin: 1.25rem 0 0;
   font-weight: 600;
 }
 .onward a {
@@ -542,127 +547,139 @@ main:has(> .who:last-child, > .next-project:last-child) + .site-footer {
   padding-block: 0.4rem;
 }
 
-/* Tiles: a row with its piece at the side on a phone, a square on anything wider. */
+/* Tiles: a row with its logo at the side on a phone, a card with a screenshot on anything wider. */
 .tiles {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
-  gap: 0.9rem;
+  gap: 0.75rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .tiles a {
   display: grid;
-  grid-template: auto 1fr / clamp(3.75rem, 20vw, 5rem) minmax(0, 1fr);
-  column-gap: 1.1rem;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0 1rem;
   height: 100%;
-  padding: 1.15rem;
-  border-radius: 1.1rem;
-  background: var(--ground);
-  color: var(--on-ground);
+  padding: 0.9rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.9rem;
+  color: inherit;
   text-decoration: none;
 }
-.tiles .piece {
-  grid-row: span 2;
-  align-self: center;
-  width: 100%;
-  transition: rotate 0.25s;
+.tiles a:hover {
+  border-color: var(--ink);
 }
-.tiles a:hover .piece {
-  rotate: -12deg;
+.tiles .shot {
+  display: none;
 }
-.tiles a:not(:has(.piece > *)) {
-  grid-template-columns: 1fr;
+.tiles .mark {
+  width: 3.5rem;
+}
+.tile-words:only-child {
+  grid-column: 1 / -1;
 }
 .tiles h3 {
   margin: 0;
-  font-size: clamp(1.1rem, 6vw, 1.5rem);
+  font: 700 1.15rem/1.25 var(--body);
   overflow-wrap: anywhere;
 }
 .tiles p {
-  margin: 0.3rem 0 0;
-  font-size: 1.05rem;
+  margin: 0.15rem 0 0;
+  color: var(--muted);
+  font-size: 1rem;
   line-height: 1.35;
 }
-@media (min-width: 700px) {
-  .wide .tiles a {
-    grid-template: 9rem auto 1fr / 1fr;
-    padding: 1.6rem;
+@media (min-width: 640px) {
+  .tiles {
+    grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+    gap: 1.25rem;
   }
-  .wide .tiles .piece {
-    grid-row: auto;
-    width: 7rem;
-    align-self: start;
+  .tiles a {
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    gap: 0.9rem;
+    padding: 0 0 1rem;
+    overflow: hidden;
   }
-  .wide .tiles h3 {
-    font-size: 1.9rem;
+  .tiles .shot {
+    display: block;
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-bottom: 1px solid var(--rule);
+    background: var(--ground);
+  }
+  .tiles .shot img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: left top;
+  }
+  .tiles .mark {
+    margin-left: 1rem;
+    width: 3rem;
+  }
+  .tiles .tile-words {
+    padding-right: 1rem;
+  }
+  .tiles .tile-words:not(.mark + *) {
+    grid-column: 1 / -1;
+    padding: 1rem 1rem 0;
   }
 }
 
-/* Articles: titles, with a bar as long as the read. */
+/* Articles */
 .posts {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .posts li {
-  border-top: 2px solid var(--ink);
+  border-top: 1px solid var(--rule);
+}
+.posts li:last-child {
+  border-bottom: 1px solid var(--rule);
 }
 .posts a {
   display: block;
-  padding: 1rem 0 1.15rem;
+  padding: 0.8rem 0;
   color: inherit;
   text-decoration: none;
 }
 .posts :is(h2, h3) {
   margin: 0;
-  font-size: clamp(1.35rem, 1.15rem + 0.9vw, 1.9rem);
+  font: 650 1.15rem/1.35 var(--body);
   text-wrap: pretty;
 }
 .posts a:hover :is(h2, h3) {
   color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
 }
 .posts p {
-  display: grid;
-  grid-template-columns: 11rem 1fr;
-  align-items: center;
-  margin: 0.4rem 0 0;
+  margin: 0.15rem 0 0;
   color: var(--muted);
-  font-size: 1rem;
-}
-.read {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  white-space: nowrap;
-}
-.read i {
-  width: calc(var(--long) * (100% - 4rem));
-  max-width: calc(var(--long) * 20rem);
-  height: 0.6rem;
-  border-radius: 0.3rem;
-  background: var(--red);
+  font-size: 0.95rem;
 }
 @media (min-width: 900px) {
   .posts a {
     display: grid;
-    grid-template-columns: 1fr 26rem;
+    grid-template-columns: 1fr auto;
     gap: 2rem;
     align-items: baseline;
   }
   .posts p {
     margin: 0;
   }
-  .read i {
-    max-width: calc(var(--long) * 12rem);
-  }
 }
 .year {
-  margin-top: 3rem;
+  margin-top: 2.5rem;
 }
 .year > h2 {
-  margin: 0 0 0.75rem;
-  font-size: clamp(2.2rem, 1.6rem + 2.5vw, 3.4rem);
+  margin: 0 0 0.6rem;
+  font-size: 1.6rem;
 }
 
 .tags {
@@ -689,12 +706,12 @@ main:has(> .who:last-child, > .next-project:last-child) + .site-footer {
 }
 
 .who {
-  margin-top: clamp(3.5rem, 8vw, 6rem);
+  margin-top: clamp(2.5rem, 5vw, 4rem);
   background: var(--who);
   color: #fff;
 }
 .who .wide {
-  padding-block: clamp(2.75rem, 7vw, 5.5rem);
+  padding-block: clamp(2.25rem, 5vw, 4rem);
 }
 .who a {
   color: inherit;
@@ -702,26 +719,24 @@ main:has(> .who:last-child, > .next-project:last-child) + .site-footer {
 .who p {
   max-width: 46rem;
   margin: 0;
-  font-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.35rem);
-  line-height: 1.55;
+  font-size: 1.1rem;
+  line-height: 1.6;
 }
 /* The two questions are paragraphs of bold italic in the Markdown. */
 .who p:has(> em:only-child > strong, > strong:only-child > em) {
-  margin-top: 2.5rem;
-  font: clamp(1.9rem, 1.5rem + 1.8vw, 2.9rem) / 1.1 var(--display);
+  font: clamp(1.5rem, 1.35rem + 0.8vw, 2rem) / 1.15 var(--display);
 }
 .who p > :is(strong, em):only-child,
 .who p > :is(strong, em):only-child > * {
   font: inherit;
 }
-.who p:first-child {
-  margin-top: 0 !important;
-}
-.who p:has(> em:only-child > strong, > strong:only-child > em) + p {
-  margin-top: 0.75rem;
-}
-.who .onward {
-  margin-top: 1.5rem;
+@media (max-width: 899px) {
+  .who p + p {
+    margin-top: 0.75rem;
+  }
+  .who p + :is(.onward, :has(> em:only-child > strong, > strong:only-child > em)) {
+    margin-top: 1.75rem;
+  }
 }
 @media (min-width: 900px) {
   .who .wide {
@@ -730,9 +745,6 @@ main:has(> .who:last-child, > .next-project:last-child) + .site-footer {
     grid-auto-flow: column;
     grid-auto-columns: 1fr;
     gap: 1rem 4rem;
-  }
-  .who .wide p {
-    margin: 0;
   }
   .who .onward {
     grid-area: 3 / 1;
@@ -743,12 +755,9 @@ main:has(> .who:last-child, > .next-project:last-child) + .site-footer {
 .post h1 {
   overflow-wrap: anywhere;
   margin: 0 0 1rem;
-  font-size: clamp(2.2rem, 1.6rem + 2.6vw, 3.5rem);
-  line-height: 1.06;
+  font-size: clamp(1.9rem, 1.5rem + 1.9vw, 2.9rem);
+  line-height: 1.1;
   text-wrap: pretty;
-}
-.post h1.page-title {
-  font-size: clamp(2.7rem, 1.6rem + 5vw, 5rem);
 }
 .post > header .meta {
   margin: 0;

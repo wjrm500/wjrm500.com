@@ -88,7 +88,7 @@ export function tipOut(box: HTMLElement) {
   const draw = () => {
     for (const b of bodies) {
       b.el.style.transform = `translate(${(b.x - r).toFixed(1)}px,${(b.y - r).toFixed(1)}px)`;
-      (b.el.firstElementChild as SVGElement).style.transform = `rotate(${b.a.toFixed(3)}rad)`;
+      (b.el.firstElementChild as HTMLElement).style.transform = `rotate(${b.a.toFixed(3)}rad)`;
     }
   };
   function tick(now: number) {

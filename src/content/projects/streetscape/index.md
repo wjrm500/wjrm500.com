@@ -5,7 +5,9 @@ order: 4
 status: live
 years: '2025'
 url: https://streetscape.wjrm500.com
-colours: { ground: '#6fdc6f', ink: '#10240f', accent: '#3a2fc4', onAccent: '#ffffff' }
+mark: ./mark.webp
+wordmark: ./wordmark.webp
+colours: { ground: '#f8f9fa', ink: '#212529', accent: '#0b5ed7', onAccent: '#ffffff' }
 playNote: Six pictures drawn by Streetscape itself.
 shots:
   - { src: ./streetscape.png, alt: Streetscape }

@@ -1,0 +1,14 @@
+---
+// A project's own logo or most recognisable object, from the picture named in its front matter.
+import { Image } from 'astro:assets';
+import type { Project } from '../lib';
+
+interface Props {
+  project: Project;
+  eager?: boolean;
+}
+const { project, eager = false } = Astro.props;
+const { mark } = project.data;
+---
+
+{mark && <Image class="mark" src={mark} alt="" width={160} densities={[1, 2]} quality={90} loading={eager ? 'eager' : 'lazy'} draggable="false" />}

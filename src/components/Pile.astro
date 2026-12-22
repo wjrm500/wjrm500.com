@@ -1,5 +1,5 @@
 ---
-import Piece from './Piece.astro';
+import Mark from './Mark.astro';
 import type { Project } from '../lib';
 
 interface Props {
@@ -10,7 +10,7 @@ const { projects } = Astro.props;
 
 <nav class="pile" aria-label="Projects">
   {projects.map((p) => (
-    <a href={`/apps/${p.id}`} draggable="false"><Piece id={p.id} /><span>{p.data.name}</span></a>
+    <a href={`/apps/${p.id}`} draggable="false"><Mark project={p} eager /><span>{p.data.name}</span></a>
   ))}
 </nav>
 

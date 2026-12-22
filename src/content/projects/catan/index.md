@@ -8,7 +8,8 @@ url: /wp-content/uploads/2022/03/wjrm500_Catan.zip
 urlLabel: Download Catan (zip)
 more:
   - { label: Download guide, url: /catan }
-colours: { ground: '#1f72a6', ink: '#ffffff', accent: '#ffcf4a', onAccent: '#33260a' }
+mark: ./mark.webp
+colours: { ground: '#add8e6', ink: '#0b2a36', accent: '#90ee90', onAccent: '#000000' }
 playNote: Just the board. The full game needs two to four of you.
 shots:
   - { src: ./catan.png, alt: Catan }

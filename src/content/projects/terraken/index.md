@@ -5,8 +5,9 @@ order: 2
 status: live
 years: '2026'
 url: https://terraken.wjrm500.com
-colours: { ground: '#dcebd2', ink: '#17301f', accent: '#1f6b47', onAccent: '#ffffff' }
-playNote: Six cards. Three to tap, three to flick.
+mark: ./mark.webp
+colours: { ground: '#eef3e8', ink: '#1f2d24', accent: '#2f7d5b', onAccent: '#ffffff' }
+playNote: Six cards on Terraken’s own globe. Three to tap, three to flick.
 shots:
   - { src: ./start.webp, alt: 'Terraken’s first screen: a globe, a home country and five choices of how far from home to go' }
   - { src: ./card.webp, alt: 'A Terraken card asking you to tap inside the United Kingdom on a map of Europe and North Africa' }

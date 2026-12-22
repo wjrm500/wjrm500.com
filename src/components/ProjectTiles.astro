@@ -1,5 +1,6 @@
 ---
-import Piece from './Piece.astro';
+import { Image } from 'astro:assets';
+import Mark from './Mark.astro';
 import { projectStyle, type Project } from '../lib';
 
 interface Props {
@@ -9,13 +10,16 @@ const { projects } = Astro.props;
 ---
 
 <ul class="tiles">
-  {projects.map((p) => (
-    <li>
-      <a href={`/apps/${p.id}`} style={projectStyle(p)}>
-        <Piece id={p.id} />
-        <h3>{p.data.name}</h3>
-        <p>{p.data.line}</p>
-      </a>
-    </li>
-  ))}
+  {projects.map((p) => {
+    const shot = p.data.shots[0];
+    return (
+      <li>
+        <a href={`/apps/${p.id}`} style={projectStyle(p)}>
+          {shot && <span class="shot"><Image src={shot.src} alt="" width={420} densities={[1, 2]} /></span>}
+          <Mark project={p} />
+          <span class="tile-words"><h3>{p.data.name}</h3><p>{p.data.line}</p></span>
+        </a>
+      </li>
+    );
+  })}
 </ul>

@@ -5,7 +5,8 @@ order: 7
 status: live
 years: '2026'
 url: https://eraken.wjrm500.com
-colours: { ground: '#c8402f', ink: '#ffffff', accent: '#ffe3a1', onAccent: '#3a0f09' }
+mark: ./mark.webp
+colours: { ground: '#edf0f2', ink: '#18212b', accent: '#1d5f7a', onAccent: '#ffffff' }
 playNote: Six pairs from the Cold War.
 shots:
   - { src: ./card.webp, alt: 'An Eraken card asking what the Big Three agreed at Yalta' }

@@ -5,7 +5,8 @@ order: 5
 status: live
 years: 2021 – now
 url: https://soccer-sim.wjrm500.com
-colours: { ground: '#101010', ink: '#ffffff', accent: '#c04bd8', onAccent: '#1a0420' }
+mark: ./mark.webp
+colours: { ground: '#000000', ink: '#ffffff', accent: '#9932cc', onAccent: '#ffffff' }
 playNote: A toy league with a far simpler engine than the real one.
 shots:
   - { src: ./soccer-simulation.png, alt: 'Soccer Simulation: standings, results and one player’s season' }

@@ -25,8 +25,9 @@ const pages = defineCollection({
   schema: z.object({ title: z.string() }),
 });
 
-// The things Will has made. Each gets a page at /apps/<folder>, a piece in the pile on the home
-// page (src/components/Piece.astro) and, if src/toys/<folder>.ts exists, a playable version.
+// The things Will has made. Each gets a page at /apps/<folder>, a place in the pile on the home
+// page and, if src/toys/<folder>.ts exists, a playable version. `mark` and `wordmark` are the
+// project's own artwork, never something drawn for this site.
 // Only list what is public: anything behind a password or built for family stays out.
 const colour = z.string().regex(/^#[0-9a-f]{6}$/);
 const projects = defineCollection({
@@ -41,6 +42,8 @@ const projects = defineCollection({
       url: z.string().optional(),
       urlLabel: z.string().optional(),
       more: z.array(z.object({ label: z.string(), url: z.string() })).default([]),
+      mark: image().optional(),
+      wordmark: image().optional(),
       colours: z.object({ ground: colour, ink: colour, accent: colour, onAccent: colour }),
       playNote: z.string().optional(),
       shots: z.array(z.object({ src: image(), alt: z.string() })).default([]),

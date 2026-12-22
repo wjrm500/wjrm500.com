@@ -6,7 +6,8 @@ status: download
 years: '2022'
 url: /wp-content/uploads/2022/08/Pawnfork.zip
 urlLabel: Download Pawnfork (zip)
-colours: { ground: '#6b4a2f', ink: '#fff6e6', accent: '#f0d2a0', onAccent: '#33200f' }
+mark: ./mark.webp
+colours: { ground: '#c8c8c8', ink: '#000000', accent: '#92d050', onAccent: '#000000' }
 playNote: Four openings. Each answer is the move the Stockfish chess engine likes best.
 shots:
   - { src: ./pawnfork.png, alt: Pawnfork }

@@ -8,7 +8,7 @@ import { Content as Welcome } from '../content/pages/home/welcome.md';
 import { Content as Who } from '../content/pages/home/who.md';
 import { getPosts, getProjects, SITE_DESCRIPTION, SITE_TITLE } from '../lib';
 
-const posts = (await getPosts()).slice(0, 8);
+const posts = (await getPosts()).slice(0, 5);
 const projects = (await getProjects()).filter((p) => p.data.status !== 'retired');
 // The newest three get room to play in; the rest are a tap away.
 const [featured, rest] = [projects.slice(0, 3), projects.slice(3)];

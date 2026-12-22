@@ -2,9 +2,10 @@
 import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import Piece from '../../components/Piece.astro';
+import Mark from '../../components/Mark.astro';
 import PostList from '../../components/PostList.astro';
 import ProjectLinks from '../../components/ProjectLinks.astro';
+import ProjectName from '../../components/ProjectName.astro';
 import Toy from '../../components/Toy.astro';
 import { getPosts, getProjects, hasToy, projectStyle } from '../../lib';
 
@@ -22,11 +23,10 @@ if (missing.length) throw new Error(`${project.id} lists posts that do not exist
 ---
 
 <Base title={name} description={line} style={projectStyle(project)} bands>
-  <header class="band project-top">
+  <header class="band project-top" data-app={project.id}>
     <div class="wide">
       <div class="band-words">
-        <Piece id={project.id} />
-        <h1>{name}</h1>
+        <h1><ProjectName project={project} /></h1>
         <p class="line">{line}</p>
         <p class="years">{years}{status === 'retired' && ', retired'}</p>
         <ProjectLinks project={project} />
@@ -53,6 +53,6 @@ if (missing.length) throw new Error(`${project.id} lists posts that do not exist
   )}
 
   <a class="next-project" href={`/apps/${next.id}`} style={projectStyle(next)}>
-    <span class="wide"><Piece id={next.id} /><span>Next project<b>{next.data.name}</b></span></span>
+    <span class="wide"><Mark project={next} /><span>Next project<b>{next.data.name}</b></span></span>
   </a>
 </Base>
