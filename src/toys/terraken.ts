@@ -1,5 +1,6 @@
 import { calm, h, pick, s, shuffle, status } from './lib/el';
-import { ease, lerp, makeGlobe, merc, place, unmerc, wrap, type Globe, type RGB, type View } from './lib/globe';
+import { makeAtlas, type Atlas } from './lib/atlas';
+import { ease, lerp, LOOK, makeGlobe, merc, place, unmerc, wrap, type Globe, type RGB, type View } from './lib/globe';
 import NAMES from './data/terraken.json';
 
 // Two of Terraken's cards on its own globe. The names are in the order the globe numbers countries, from 1.
@@ -59,6 +60,9 @@ function play(root: HTMLElement, globe: Globe) {
   const ink = s('svg', { 'aria-hidden': 'true' });
   const stage = h('div', { class: 't-stage', tabindex: 0, role: 'application' }, globe.canvas);
   stage.append(ink);
+  // The outlines are fetched while the globe turns. Until they come, or if they never do, its own picture shows.
+  let atlas: Atlas | null = null;
+  void makeAtlas(LOOK).then((made) => { atlas = made; ink.before(made.canvas); draw(); }, () => {});
   const main = h('button', { type: 'button', class: 't-main', onclick: () => press() });
   const unsure = h('button', { type: 'button', class: 't-unsure', onclick: () => giveUp() }, 'Not sure');
   root.append(h('div', { class: 't-app' }, bar, say, stage, main, unsure));
@@ -73,7 +77,14 @@ function play(root: HTMLElement, globe: Globe) {
   let refit = () => {};
 
   // ---------- drawing ----------
-  const draw = () => globe.draw(view);
+  let flying = false;
+  function draw() {
+    globe.draw(view);
+    if (!atlas) return;
+    const still = view.t === 1 && !flying;
+    if (still) atlas.draw(view, w, tall, paint);
+    atlas.canvas.classList.toggle('still', still);
+  }
   const home = (): View => ({ lam: HOME.lon * RAD, phi: 38 * RAD, t: 0, zoom: Math.min(w, tall) / 2 - 6, cx: w / 2, cy: tall / 2 });
   let flight = 0;
   function fly(to: View, ms: number, after = () => {}) {
@@ -86,6 +97,7 @@ function play(root: HTMLElement, globe: Globe) {
       const e = ease(x);
       view = { lam: from.lam + turn * e, phi: lerp(from.phi, to.phi, e), t: lerp(from.t, to.t, e), zoom: Math.exp(lerp(Math.log(from.zoom), Math.log(to.zoom), e)), cx: to.cx, cy: to.cy };
       if (x === 1) view = to;
+      flying = x < 1;
       draw();
       if (x < 1) flight = requestAnimationFrame(step);
       else after();
@@ -387,7 +399,7 @@ function play(root: HTMLElement, globe: Globe) {
     if (onScreen && !turning && stage.dataset.mode === 'globe') turn();
   }).observe(stage);
 
-  say.textContent = 'Spin it, or start from home and work outwards.';
+  say.textContent = 'Give it a spin, or start from home and work outwards.';
   unsure.style.visibility = 'hidden';
   button(`Start from the ${HOME.country}`, true, start);
   globe.paint(new Map([[number(HOME.country), KNOWN]]));

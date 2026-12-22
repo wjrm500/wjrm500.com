@@ -1,4 +1,4 @@
-import { h, status } from './lib/el';
+import { calm, h, status } from './lib/el';
 import data from './data/gramlet.json';
 import MARLING from './art/marling.svg?raw';
 
@@ -32,14 +32,14 @@ export default function mount(root: HTMLElement) {
   const cells = Array.from({ length: SIZE * SIZE }, (_, i) => h('button', { type: 'button', onclick: () => claim(i) }));
   grid.append(...cells);
   const word = h('p', { class: 'g-word', 'aria-live': 'polite' });
-  const slots = Array.from({ length: TURNS + 1 }, (_, i) => h('button', { type: 'button', onclick: () => type(i) }));
+  const slots = Array.from({ length: TURNS + 1 }, (_, i) => h('button', { type: 'button', onclick: () => (typed.includes(i) ? untype(i) : type(i)) }));
   const bank = h('div', { class: 'g-bank', role: 'group', 'aria-label': 'Your letters' }, ...slots);
   const submit = h('button', { type: 'button', class: 'toy-go', onclick: play }, 'Play word');
-  const clear = h('button', { type: 'button', class: 'toy-quiet', onclick: () => { typed = []; draw(); } }, 'Clear');
-  const skip = h('button', { type: 'button', class: 'toy-quiet', onclick: () => endTurn('') }, 'Skip');
+  const clear = h('button', { type: 'button', class: 'toy-quiet', onclick: () => { if (phase === 'spell') { typed = []; draw(); } } }, 'Clear');
+  const skip = h('button', { type: 'button', class: 'toy-quiet', onclick: () => { if (phase === 'spell') endTurn(''); } }, 'Skip');
   const again = h('button', { type: 'button', class: 'toy-go', onclick: next }, 'New grid');
   const actions = h('div', { class: 'toy-row' }, submit, clear, skip, again);
-  const list = h('ol', { class: 'g-played' });
+  const list = h('ol', { class: 'g-played', 'aria-label': 'Words played' });
   root.append(h('div', { class: 'g-table' }, grid,
     h('div', { class: 'g-side' },
       h('div', { class: 'g-guide' }, marling, h('div', { class: 'g-tip' }, say, more)),
@@ -55,10 +55,11 @@ export default function mount(root: HTMLElement) {
   }
 
   function claim(i: number) {
+    if (phase === 'spell') return type(held.indexOf(i));
     if (phase === 'start' && onEdge(i)) {
       held = [i];
       phase = 'claim';
-      tip('point', 'Now claim a letter next to it', 'Diagonals count, and each one unlocks more of the grid.');
+      tip('point', 'Now claim a letter next to it', 'Diagonals count, and it unlocks more of the grid.');
     } else if (phase === 'claim' && !held.includes(i) && held.some((x) => near(x, i))) {
       held.push(i);
       phase = 'spell';
@@ -73,7 +74,13 @@ export default function mount(root: HTMLElement) {
     draw();
   }
 
+  function untype(i: number) {
+    typed = typed.filter((x) => x !== i);
+    draw();
+  }
+
   function play() {
+    if (phase !== 'spell') return;
     const w = typed.map((i) => letter(held[i]!)).join('');
     if (w.length < 2) tip('think', 'Two letters or more', 'Tap the tiles you hold to spell.');
     else if (played.some((p) => p.word === w)) tip('think', `You’ve played ${w.toUpperCase()}`, 'Each word counts once.');
@@ -81,13 +88,14 @@ export default function mount(root: HTMLElement) {
     else return endTurn(w);
     typed = [];
     draw();
+    if (!calm()) word.animate([0, -6, 6, -4, 4, 0].map((x) => ({ transform: `translateX(${x}px)` })), 300);
   }
 
   function endTurn(w: string) {
     played.push({ word: w, points: w ? score(w) : 0 });
     typed = [];
     phase = played.length === TURNS ? 'done' : 'claim';
-    if (phase === 'done') tip('cheer', `${total()} out of a possible ${board().best}`, 'The real grid is 8x8, with a new one every day.');
+    if (phase === 'done') tip('cheer', `${total()} out of a possible ${board().best}`, 'The real grid is 8x8, and new every day.');
     else tip(w.length > 3 ? 'cheer' : w ? 'happy' : 'think', w ? `${w.toUpperCase()}: ${points(score(w))}` : 'Skipped', 'Claim another letter next to any of yours.');
     draw();
   }
@@ -98,7 +106,7 @@ export default function mount(root: HTMLElement) {
     typed = [];
     played = [];
     phase = 'start';
-    tip('point', 'Tap a letter on the edge to start', 'Each letter you claim unlocks the letters next to it.');
+    tip('point', 'Tap an edge letter to start', 'Each letter you claim unlocks the ones next to it.');
     draw();
   }
 
@@ -118,20 +126,25 @@ export default function mount(root: HTMLElement) {
       const reachable = held.some((x) => near(x, i));
       const seen = phase === 'done' || onEdge(i) || mine || reachable;
       const open = phase === 'start' ? onEdge(i) : phase === 'claim' && !mine && reachable;
-      set(cell, seen ? letter(i) : '🔒', mine ? 'mine' : !seen ? 'fog' : open ? 'open' : '', open, seen ? `${letter(i).toUpperCase()}${mine ? ', yours' : ''}` : 'Hidden letter');
+      set(cell, seen ? letter(i) : '🔒', mine ? 'mine' : !seen ? 'fog' : open ? 'open' : '', open || (phase === 'spell' && mine && !typed.includes(held.indexOf(i))), seen ? `${letter(i).toUpperCase()}${mine ? ', yours' : ''}` : 'Hidden letter');
     });
     slots.forEach((slot, i) => {
       const has = i < held.length;
-      const ready = has && phase === 'spell' && !typed.includes(i);
-      set(slot, has ? letter(held[i]!) : '', !has ? 'empty' : ready || phase !== 'spell' ? '' : 'used', ready, has ? letter(held[i]!).toUpperCase() : 'Empty slot');
+      const used = typed.includes(i);
+      set(slot, has ? letter(held[i]!) : '', !has ? 'empty' : used ? 'used' : '', has && phase === 'spell', has ? `${letter(held[i]!).toUpperCase()}${used ? ', in your word' : ''}` : 'Empty slot');
     });
-    word.textContent = typed.map((i) => letter(held[i]!)).join('') || (phase === 'spell' ? 'Tap your tiles' : '');
+    word.textContent = typed.map((i) => letter(held[i]!)).join('') || (phase === 'spell' ? 'Tap your letters' : phase === 'claim' && played.length ? `${points(total())} so far` : 'Your letters');
     word.classList.toggle('waiting', !typed.length);
-    word.hidden = actions.hidden = !held.length || (phase === 'claim' && !played.length);
-    for (const b of [submit, clear, skip]) b.hidden = phase !== 'spell';
+    for (const b of [submit, clear, skip]) {
+      b.hidden = phase === 'done';
+      b.setAttribute('aria-disabled', String(phase !== 'spell' || (b !== skip && !typed.length)));
+    }
     again.hidden = phase !== 'done';
     list.replaceChildren(
-      ...played.map((p) => h('li', {}, h('span', {}, p.word || 'skipped'), h('b', {}, String(p.points)))),
+      ...Array.from({ length: TURNS }, (_, i) => {
+        const p = played[i];
+        return h('li', { class: p ? '' : 'empty' }, p && h('span', {}, p.word || '–'), p && h('b', {}, String(p.points)));
+      }),
     );
   }
 

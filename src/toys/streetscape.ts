@@ -13,10 +13,11 @@ const PLACES: { file: string; name: string; others: [string, string]; note: stri
 
 export default function mount(root: HTMLElement) {
   const say = status();
-  const image = h('img', { alt: 'Road network drawn by Streetscape', width: 500, height: 500 });
+  const image = h('img', { alt: 'Road network drawn by Streetscape', width: 750, height: 750 });
+  const ask = h('p', { class: 's-ask' });
   const options = h('div', { class: 's-options' });
   const go = h('button', { type: 'button', class: 'toy-go', onclick: () => show() }, 'Next');
-  root.append(h('div', { class: 's-table' }, image, h('div', { class: 's-side' }, h('p', { class: 's-ask' }, 'Where is this?'), options, h('div', { class: 's-foot' }, say, go), h('p', { class: 'toy-small' }, 'Road shapes © OpenStreetMap contributors'))));
+  root.append(h('div', { class: 's-table' }, image, h('div', { class: 's-side' }, ask, options, h('div', { class: 's-foot' }, say, go), h('p', { class: 'toy-small' }, 'Road shapes © OpenStreetMap contributors'))));
 
   let deck: typeof PLACES = [];
   let right = 0;
@@ -24,7 +25,8 @@ export default function mount(root: HTMLElement) {
     if (!deck.length) { deck = shuffle(PLACES); right = 0; }
     const place = deck.pop()!;
     image.src = images[`./streets/${place.file}.webp`]!;
-    say.textContent = '';
+    ask.replaceChildren('Where is this?', h('span', {}, `${PLACES.length - deck.length} of ${PLACES.length}`));
+    say.textContent = 'Tap a place.';
     go.style.visibility = 'hidden';
     options.replaceChildren(
       ...shuffle([place.name, ...place.others]).map((name) =>
@@ -37,7 +39,8 @@ export default function mount(root: HTMLElement) {
             b.disabled = true;
             if (b.textContent === place.name) b.classList.add('yes');
           }
-          say.textContent = `${ok ? 'Yes.' : 'No.'} ${place.note}${deck.length ? '' : ` ${right} out of ${PLACES.length}.`}`;
+          say.textContent = `${ok ? 'Yes.' : 'No.'} ${place.note}`;
+          if (!deck.length) ask.textContent = `You got ${right} out of ${PLACES.length}.`;
           go.textContent = deck.length ? 'Next' : 'Go again';
           go.style.visibility = '';
         } }, name)),

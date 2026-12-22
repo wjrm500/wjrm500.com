@@ -57,7 +57,7 @@ A project has two more parts:
 
 Only public things go here. The repository is public too, so a private app shouldn't be in a comment either.
 
-The toys use some outside data, stored in `src/toys/`: Terraken's globe, drawn from [Natural Earth](https://www.naturalearthdata.com) (public domain), a word list for Gramlet's eight small boards (cut down from the `word-list` npm package), and six images made by Streetscape from [OpenStreetMap](https://www.openstreetmap.org/copyright) data, which has to be credited wherever they appear.
+The toys use some outside data, stored in `src/toys/`: Terraken's globe, drawn from [Natural Earth](https://www.naturalearthdata.com) (public domain), the country outlines on its maps, thinned from the same source, a word list for Gramlet's eight small boards (cut down from the `word-list` npm package), and six images made by Streetscape from [OpenStreetMap](https://www.openstreetmap.org/copyright) data, which has to be credited wherever they appear.
 
 ## Running it
 

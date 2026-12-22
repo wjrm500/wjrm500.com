@@ -75,7 +75,7 @@ void main() {
 }`;
 
 // The app's light map colours, from its stylesheet.
-const SEA = [159, 203, 230], LAND = [245, 241, 227], BORDER = [130, 143, 126], COAST = [53, 101, 125];
+export const LOOK: Record<'sea' | 'land' | 'border' | 'coast', RGB> = { sea: [159, 203, 230], land: [245, 241, 227], border: [130, 143, 126], coast: [53, 101, 125] };
 
 // About two degrees a cell. The mesh laps past the back of the globe so that no crack opens over
 // the pole as it unrolls.
@@ -145,7 +145,7 @@ export async function makeGlobe(): Promise<Globe | null> {
   g.uniform1f(at('uTexN'), NORTH);
   g.uniform1f(at('uTexK'), 1 / (NORTH - SOUTH));
   g.uniform1f(at('uMax'), MAX_LAT);
-  for (const [name, [r, gr, b]] of Object.entries({ uSea: SEA, uLand: LAND, uBorder: BORDER, uCoast: COAST }) as [string, number[]][]) g.uniform3f(at(name), r! / 255, gr! / 255, b! / 255);
+  for (const [name, [r, gr, b]] of Object.entries({ uSea: LOOK.sea, uLand: LOOK.land, uBorder: LOOK.border, uCoast: LOOK.coast })) g.uniform3f(at(name), r / 255, gr / 255, b / 255);
   ['uLines', 'uIds', 'uHers'].forEach((name, i) => g.uniform1i(at(name), i));
 
   g.enable(g.DEPTH_TEST);

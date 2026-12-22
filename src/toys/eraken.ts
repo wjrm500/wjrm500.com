@@ -38,7 +38,7 @@ export default function mount(root: HTMLElement) {
     round++;
     const two = [deck.pop()!, deck.pop()!];
     const first = two[0]![1] < two[1]![1] ? two[0]! : two[1]!;
-    say.textContent = '';
+    say.textContent = 'Tap your answer.';
     count.textContent = `${round} of ${ROUNDS}`;
     go.style.visibility = 'hidden';
     pair.replaceChildren(...two.map((event) => {

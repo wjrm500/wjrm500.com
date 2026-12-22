@@ -83,7 +83,10 @@ export default function mount(root: HTMLElement) {
     set('speaking');
     if (!(await write(reply, answer, 105, mine))) return;
     await wait(600);
-    if (mine === run) set('idle');
+    if (mine !== run) return;
+    set('idle');
+    if (asked) hint.textContent = 'Ask another';
+    hint.classList.remove('gone');
   }
 
   set('idle');
