@@ -23,7 +23,7 @@ const missing = slugs.filter((s) => !posts.some((p) => p.id === s));
 if (missing.length) throw new Error(`${project.id} lists posts that do not exist: ${missing.join(', ')}`);
 ---
 
-<Base title={name} description={line} style={projectStyle(project)} bands>
+<Base title={name} description={line} style={projectStyle(project)} ground={project.data.colours.ground} bands>
   <header class="band project-top" data-app={project.id}>
     <div class="wide">
       <div class="band-words">

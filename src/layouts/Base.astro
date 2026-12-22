@@ -15,20 +15,27 @@ interface Props {
   bands?: boolean;
   /** Colours for a page whose header should match what sits under it (see `projectStyle`). */
   style?: string;
+  /** The header's colour on such a page, so that a phone's browser bar matches it too. */
+  ground?: string;
+  /** Set on articles only. */
+  published?: Date;
 }
 
-const { title, description = SITE_DESCRIPTION, image, bands = false, style } = Astro.props;
+const { title, description = SITE_DESCRIPTION, image, bands = false, style, ground, published } = Astro.props;
 // Shown when a link is pasted into a chat. A screenshot of the home page, retaken by hand.
 const share = image ?? (await getImage({ src: shareCard, width: 1200, format: 'jpeg' })).src;
 const fullTitle = title ? `${title} – ${SITE_TITLE}` : SITE_TITLE;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+// `build.format: 'file'` puts the file's name in the pathname: /index.html, /articles.html.
+const path = Astro.url.pathname.replace(/(?<=^\/)index\.html$|\.html$/, '');
+const canonical = new URL(path, Astro.site);
+// --sun on the home page and --paper elsewhere, from global.css.
+const [barLight, barDark] = ground ? [ground, ground] : path === '/' ? ['#ffc933', '#241a45'] : ['#ffffff', '#17122b'];
 const nav = [
   { href: '/apps', label: 'Projects' },
   { href: '/articles', label: 'Articles' },
   { href: '/developer-story', label: 'Story' },
   { href: '/links', label: 'Links' },
 ];
-const path = Astro.url.pathname.replace(/\.html$/, '');
 ---
 
 <!doctype html>
@@ -42,8 +49,10 @@ const path = Astro.url.pathname.replace(/\.html$/, '');
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href="/feed.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#ffc933" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#241a45" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content={barLight} media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content={barDark} media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content={published ? 'article' : 'website'} />
+    {published && <meta property="article:published_time" content={published.toISOString()} />}
     <meta property="og:site_name" content={SITE_TITLE} />
     <meta property="og:title" content={title ?? SITE_TITLE} />
     <meta property="og:description" content={description} />

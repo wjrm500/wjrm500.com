@@ -11,7 +11,7 @@ const { page } = Astro.props;
 const { Content } = await render(page);
 ---
 
-<Base title={page.data.title}>
+<Base title={page.data.title} description={page.data.description}>
   <article class="post">
     <h1 class="page-title">{page.data.title}</h1>
     <div class="prose"><Content /></div>

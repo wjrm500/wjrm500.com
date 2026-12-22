@@ -1,5 +1,6 @@
 ---
 title: Download my homemade Catan game!
+description: If you want to try out my Catan game and / or learn more about how to play it, you’re in the right place.
 ---
 
 If you want to try out my Catan game and / or learn more about how to play it, you’re in the right place.

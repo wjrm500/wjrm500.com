@@ -15,7 +15,6 @@ shots:
 posts:
   - optimise-your-chess-opening-play-with-the-help-of-my-new-app
   - 6-talking-points-from-pawnfork
-  - 6-talking-points-from-pawnfork
 ---
 
 Another Tkinter app, this one rather simpler in conception and execution, but a labour of love nonetheless. The flow is simple:

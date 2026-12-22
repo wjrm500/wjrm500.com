@@ -599,7 +599,7 @@ main:has(> .who:last-child, > .next-project:last-child) + .site-footer {
 .tile-words:only-child {
   grid-column: 1 / -1;
 }
-.tiles h3 {
+.tiles :is(h2, h3) {
   margin: 0;
   font: 700 1.15rem/1.25 var(--body);
   overflow-wrap: anywhere;

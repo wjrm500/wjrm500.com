@@ -22,7 +22,7 @@ const ogImage = cover ? (await getImage({ src: cover, width: 1200, format: 'jpeg
 const projects = (await getProjects()).filter((p) => p.data.posts.includes(post.id));
 ---
 
-<Base title={title} description={description} image={ogImage}>
+<Base title={title} description={description} image={ogImage} published={date}>
   <article class="post">
     <header>
       {categories.length > 0 && (
@@ -43,7 +43,7 @@ const projects = (await getProjects()).filter((p) => p.data.posts.includes(post.
     </div>
   </article>
 
-  {projects.length > 0 && <ProjectTiles projects={projects} />}
+  {projects.length > 0 && <ProjectTiles projects={projects} heading="h2" />}
 
   {comments.length > 0 && (
     <section class="comments">
