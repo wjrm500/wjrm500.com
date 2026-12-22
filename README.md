@@ -71,7 +71,7 @@ npm run check:merge  # everything that should pass before a push: em-dash lint, 
 
 ## Deploying
 
-Pushing to `main` runs `.github/workflows/deploy.yml`. It type-checks, builds the Docker image (`Dockerfile`: Astro build, then nginx serving `dist/`), pushes it to Docker Hub as `wjrm500/wjrm500-com:latest`, and SSHes to the droplet to pull and restart it. The compose file and the host nginx (TLS, port 5000) live in the [ServerConfig](https://github.com/wjrm500/ServerConfig) repository.
+Pushing to `main` runs `.github/workflows/deploy.yml`. It type-checks, builds the Docker image (`Dockerfile`: Astro build, then nginx serving `dist/`), pushes it to GitHub's registry as `ghcr.io/wjrm500/wjrm500-com:latest`, and SSHes to the droplet to pull and restart it. The compose file and the host nginx (TLS, port 5000) live in the [ServerConfig](https://github.com/wjrm500/ServerConfig) repository.
 
 The workflow needs these repository secrets: `DOCKERHUB_USERNAME`, `DOCKERHUB_TOKEN`, `DROPLET_HOST`, `DROPLET_USER`, `DROPLET_SSH_KEY`. They're the same values the other apps use.
 
