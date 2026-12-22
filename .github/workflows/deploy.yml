@@ -26,9 +26,13 @@ jobs:
 
   deploy:
     needs: check
+    # Lets this run keep the image in GitHub's registry
+    permissions:
+      contents: read
+      packages: write
     uses: wjrm500/github-workflows/.github/workflows/docker-deploy.yml@master
     with:
-      docker_image_tag: wjrm500/wjrm500-com:latest
+      docker_image_tag: ghcr.io/wjrm500/wjrm500-com:latest
       docker_compose_project_name: wjrm500
       docker_compose_file_path: /home/ServerConfig/wjrm500-com-docker-compose.yml
     secrets: inherit
