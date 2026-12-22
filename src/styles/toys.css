@@ -83,7 +83,7 @@
    when it loads. */
 [data-toy='catan'] { --phone: 490px; --wide: 664px; }
 [data-toy='eraken'] { --phone: 353px; --wide: 353px; }
-[data-toy='gramlet'] { --phone: 667px; --wide: 335px; }
+[data-toy='gramlet'] { --phone: 560px; --wide: 572px; }
 [data-toy='hobkin'] { --phone: 549px; --wide: 332px; }
 [data-toy='pawnfork'] { --phone: 508px; --wide: 603px; }
 [data-toy='soccer-simulation'] { --phone: 497px; --wide: 538px; }
@@ -150,100 +150,74 @@
   opacity: 0.8;
 }
 
-/* Gramlet: its tiles, board, letter bank and tip card. */
-.g-table {
-  --tile: #252542;
-  --rim: rgba(255, 255, 255, 0.15);
-  --cast: 0 1px 3px rgba(0, 0, 0, 0.3);
+/* Gramlet: its play screen. The board and the letters take turns in the same square. */
+.g-app {
+  --go: #2de2b0;
+  --ink: #0f0f1a;
   display: grid;
-  gap: 1rem 1.5rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  max-width: 23rem;
+  margin-inline: auto;
 }
-.toy :is(.g-grid, .g-bank) button {
-  aspect-ratio: 1;
-  min-width: 0;
-  padding: 0;
-  border: 0.05em solid transparent;
-  border-width: max(1.5px, 0.08em);
-  border-radius: 20%;
-  color: #fff;
-  font-weight: 700;
-  line-height: 1;
-  text-transform: uppercase;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
-  box-shadow: var(--cast);
-  transition:
-    background-color 0.15s,
-    border-color 0.15s,
-    box-shadow 0.15s,
-    opacity 0.3s,
-    transform 0.1s;
-}
-.g-grid {
-  container-type: inline-size;
+.g-head {
+  position: relative;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 3px;
+  grid-template-columns: 1fr 3.9rem 1fr;
+  align-items: center;
+}
+.g-head::before {
+  content: '';
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(45, 226, 176, 0.7) 40%, rgba(45, 226, 176, 0.7) 60%, transparent);
+}
+.g-turn {
   align-self: start;
-  padding: 5px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 0.5rem;
-  background: #1a1a2e;
-  transition: box-shadow 0.25s;
+  color: var(--go);
+  font-size: 0.9rem;
+  font-weight: 600;
 }
-.g-grid.active {
-  border-color: #2de2b0;
-  background: linear-gradient(135deg, rgba(45, 226, 176, 0.1), rgba(45, 226, 176, 0.05));
-  box-shadow: 0 0 12px rgba(45, 226, 176, 0.4);
+.g-dial {
+  position: relative;
+  aspect-ratio: 1;
+  border: 1px solid rgba(45, 226, 176, 0.78);
+  border-radius: 50%;
+  background: var(--ink);
 }
-.toy .g-grid button {
-  border-color: rgba(255, 255, 255, 0.08);
-  background: var(--tile);
-  font-size: 10.5cqw;
+.g-dial svg {
+  display: block;
+  transform: rotate(-90deg);
 }
-.toy .g-grid .open {
-  border-color: var(--rim);
+.g-dial circle {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.16);
+  stroke-width: 6;
 }
-.toy .g-grid.active button:not(.open, .mine, .fog) {
-  color: #a0a0b8;
+.g-dial .taken {
+  stroke: var(--go);
 }
-.toy .g-grid .open:hover {
-  border-color: #2de2b0;
-  background: #2d2d4a;
-  box-shadow: 0 0 10px rgba(45, 226, 176, 0.4);
+.g-dial .now {
+  stroke: #1f8068;
 }
-.toy .g-grid .open:active,
-.toy .g-bank button:not([aria-disabled='true']):active {
-  transform: scale(0.94);
-}
-.toy .g-grid .fog {
-  background: #2d2d4a;
-  filter: grayscale(1);
-  opacity: 0.2;
-}
-.toy .g-grid .mine {
-  border-color: transparent;
-  background: #2de2b0;
-  animation: claim 0.28s ease-out;
-}
-@keyframes claim {
-  40% {
-    transform: scale(1.14);
-  }
-}
-.g-side {
+.g-dial b {
+  position: absolute;
+  inset: 0;
   display: grid;
-  align-content: start;
-  gap: 0.6rem;
-}
-.g-guide {
-  display: grid;
-  grid-template-columns: 5.25rem 1fr;
-  align-items: end;
+  place-items: center;
+  color: var(--go);
+  font-size: 1.6rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
 }
 .g-marling {
-  position: relative;
+  position: absolute;
   z-index: 1;
-  margin: 0 -0.6rem -0.35rem -0.4rem;
+  right: 0;
+  bottom: calc(-2.35rem - 6px);
+  width: 4.25rem;
+  pointer-events: none;
 }
 .g-marling svg {
   display: block;
@@ -266,100 +240,276 @@
     transform: translateY(-10%) rotate(-3deg);
   }
 }
-.g-tip {
-  min-height: 5.9rem;
-  padding: 0.7rem 0.9rem;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  border-radius: 0.75rem;
-  background: #2d2d4a;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+.g-app .toy-status {
+  color: var(--go);
+  font-size: clamp(0.8rem, 4.1vw, 1rem);
+  white-space: nowrap;
+  text-shadow:
+    0 0 10px rgba(45, 226, 176, 0.6),
+    0 0 26px rgba(45, 226, 176, 0.35);
 }
-.g-tip p:not(.toy-status) {
-  margin-top: 0.2rem;
-  color: #b9b9cc;
-  font-size: 0.95rem;
-  line-height: 1.4;
+.g-app .toy-status.refusal {
+  color: #ff6b78;
+  text-shadow: 0 0 10px rgba(255, 71, 87, 0.6);
 }
-.g-hand {
+.g-stage {
+  container-type: inline-size;
+  position: relative;
   display: grid;
-  gap: 0.5rem;
 }
-.toy .g-word {
-  min-height: 2rem;
-  color: #2de2b0;
-  font-size: 1.6rem;
+.g-stage > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.g-stage > div {
+  transition:
+    opacity 0.18s,
+    transform 0.18s,
+    box-shadow 0.25s;
+}
+.g-stage > .away {
+  visibility: hidden;
+  opacity: 0;
+  transform: scale(0.96);
+}
+.toy :is(.g-grid, .g-bank) button {
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0.08em solid transparent;
+  border-radius: 20%;
+  color: #fff;
   font-weight: 700;
-  line-height: 2rem;
-  letter-spacing: 0.08em;
-  text-align: center;
+  line-height: 1;
+  text-transform: uppercase;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    opacity 0.2s,
+    transform 0.1s;
+}
+.g-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1.2cqw;
+  padding: 1.6cqw;
+  border: 1.5px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.6rem;
+  background: rgba(45, 226, 176, 0.05);
+}
+.g-grid.active {
+  border-color: var(--go);
+  background: linear-gradient(135deg, rgba(45, 226, 176, 0.1), rgba(45, 226, 176, 0.05));
+  box-shadow: 0 0 12px rgba(45, 226, 176, 0.4);
+}
+.toy .g-grid button {
+  border-color: rgba(255, 255, 255, 0.08);
+  background: #252542;
+  font-size: 10.5cqw;
+}
+.toy .g-grid .open {
+  border-color: rgba(255, 255, 255, 0.4);
+}
+.toy .g-grid.active button:not(.open, .mine, .fog) {
+  color: #6b6b80;
+}
+.toy .g-grid .open:active,
+.toy .g-bank button:not([aria-disabled='true']):active {
+  transform: scale(0.94);
+}
+.toy .g-grid .fog {
+  background: #2d2d4a;
+  box-shadow: none;
+  filter: grayscale(1);
+  opacity: 0.2;
+}
+.toy .g-grid .mine,
+.toy .g-bank button {
+  border-color: transparent;
+  background: var(--go);
+  color: var(--ink);
+}
+.toy .g-grid .mine {
+  animation: claim 0.28s ease-out;
+}
+@keyframes claim {
+  40% {
+    transform: scale(1.14);
+  }
+}
+.g-entry {
+  display: grid;
+  align-content: space-between;
+  justify-items: center;
+}
+.g-bank {
+  display: grid;
+  grid-template-columns: repeat(3, 23.5cqw);
+  gap: 2.4cqw;
+}
+.toy .g-bank button {
+  font-size: 13cqw;
+}
+.toy .g-bank .used {
+  opacity: 0.3;
+}
+.toy .g-bank .empty {
+  border: 2px dashed rgba(255, 255, 255, 0.2);
+  background: none;
+  box-shadow: none;
+}
+.g-word {
+  display: grid;
+  justify-items: center;
+  gap: 1cqw;
+}
+.toy .g-key {
+  min-width: 17cqw;
+  height: 15.5cqw;
+  padding: 0 3.5cqw 0 5cqw;
+  border: 0;
+  border-bottom: 1.3cqw solid #1cab84;
+  border-radius: 3cqw;
+  background: var(--go);
+  color: var(--ink);
+  font-size: 9.6cqw;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 1.5cqw;
   text-transform: uppercase;
 }
-.toy .g-word.waiting {
+.toy .g-key:not([aria-disabled='true']) {
+  animation: nudge 3.5s ease-in-out 1.2s infinite;
+}
+.toy .g-key:not([aria-disabled='true']):active {
+  border-bottom-width: 0.4cqw;
+  transform: translateY(0.9cqw);
+}
+@keyframes nudge {
+  0%,
+  12%,
+  100% {
+    transform: none;
+  }
+  4% {
+    transform: translateY(-4px);
+  }
+  8% {
+    transform: translateY(1px);
+  }
+}
+.g-hint {
+  color: #a0a0b8;
+  font-size: 0.85rem;
+  line-height: 1.2;
+}
+.toy .g-key.empty {
+  padding: 0 5cqw;
+  border: 2px dashed rgba(255, 255, 255, 0.2);
+  background: none;
   color: #a0a0b8;
   font-size: 1rem;
   font-weight: 500;
   letter-spacing: 0;
   text-transform: none;
 }
-.g-bank {
+.g-hint.empty {
+  visibility: hidden;
+}
+.g-actions {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 3rem));
-  justify-content: center;
-  gap: 6px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  width: 100%;
 }
-.toy .g-bank button {
-  background: #2de2b0;
-  font-size: 1.65rem;
+.toy .g-actions button {
+  display: grid;
+  justify-items: center;
+  gap: 0.1rem;
+  min-height: 2.75rem;
+  padding: 0.35rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  background: #1a1a2e;
+  color: #a0a0b8;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.2;
+  transition: opacity 0.15s;
 }
-.toy .g-bank .used {
-  filter: grayscale(50%);
-  opacity: 0.3;
+.toy .g-actions [aria-disabled='true'] {
+  opacity: 0.45;
 }
-.toy .g-bank .empty {
-  border: 1.5px dashed rgba(255, 255, 255, 0.2);
-  background: none;
-  box-shadow: none;
+.g-actions svg {
+  width: 1.35rem;
+  fill: #ffc107;
 }
-.g-hand .toy-row {
-  justify-content: center;
+.g-clear svg {
+  fill: #ff7043;
+}
+.g-cancel svg {
+  fill: #ff4757;
+}
+.g-gain {
+  place-self: center;
+  color: var(--go);
+  font-size: 3.5rem;
+  font-weight: 800;
+  text-shadow: 0 0 18px var(--ink);
+  opacity: 0;
+  pointer-events: none;
+}
+.g-foot {
+  display: grid;
+  align-items: center;
   min-height: 2.75rem;
 }
-.g-hand button[aria-disabled='true'].toy-go,
-.g-hand .toy-quiet[aria-disabled='true'] {
-  opacity: 0.35;
+.g-held,
+.g-played {
+  display: flex;
+  justify-content: center;
+  gap: 0.35rem;
+}
+.g-held span {
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  aspect-ratio: 1;
+  border-radius: 20%;
+  background: #1f8068;
+  color: var(--ink);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.g-end {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+.g-end b {
+  color: var(--go);
+  font-size: 1.4rem;
 }
 .g-played {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 0.35rem;
+  min-height: 1.75rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .g-played li {
-  display: grid;
-  align-content: center;
-  min-height: 2.75rem;
-  border: 1px solid rgba(45, 226, 176, 0.35);
-  border-radius: 0.5rem;
-  background: rgba(45, 226, 176, 0.08);
+  padding: 0.25rem 0.5rem;
+  border: 1px solid rgba(45, 226, 176, 0.6);
+  border-radius: 0.45rem;
+  background: rgba(45, 226, 176, 0.15);
   font-size: 0.8rem;
-  font-weight: 600;
-  line-height: 1.3;
-  text-align: center;
+  font-weight: 700;
+  line-height: 1.2;
   text-transform: uppercase;
-}
-.g-played .empty {
-  border: 1px dashed rgba(255, 255, 255, 0.2);
-  background: none;
-}
-.g-played b {
-  color: #2de2b0;
-}
-@media (min-width: 600px) {
-  .g-table {
-    grid-template-columns: 1.1fr 1fr;
-  }
 }
 
 /* Terraken: a card from the app, with its map colours for the answer (green) and a wrong pick (pink). */
