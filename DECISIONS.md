@@ -35,10 +35,11 @@ everything it needs. `public/` is only for files that must keep their exact old 
 
 The live apps refuse to be framed (`X-Frame-Options`), and loading several of them inside one page
 would be slow on a phone. So each project has a toy in `src/toys/`: plain TypeScript, no framework,
-loaded as it scrolls into view. A toy shows the idea and links to the real thing. It is not kept in
-step with it feature by feature.
+loaded as it scrolls into view. A toy shows the idea and links to the real thing. It uses the
+project's own artwork, colours and type, so that it looks like the thing it stands for, but it is not
+kept in step with it feature by feature.
 
-## The pile of pieces falls back to a plain list
+## The pile of projects falls back to a plain list
 
-The pieces on the home page are ordinary links. Without JavaScript, or when the visitor has asked
+The project marks on the home page are ordinary links. Without JavaScript, or when the visitor has asked
 for less motion, they stay in labelled rows and nothing falls.
