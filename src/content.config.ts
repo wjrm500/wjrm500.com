@@ -22,7 +22,7 @@ const posts = defineCollection({
 
 const pages = defineCollection({
   loader: glob({ pattern: '*/index.md', base: './src/content/pages', generateId: ({ entry }) => entry.split('/')[0] }),
-  schema: z.object({ title: z.string() }),
+  schema: z.object({ title: z.string(), description: z.string().optional() }),
 });
 
 // The things Will has made. Each gets a page at /apps/<folder>, a place in the pile on the home

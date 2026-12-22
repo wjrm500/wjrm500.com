@@ -1,5 +1,6 @@
 ---
 title: Developer story
+description: I’ve been working as a software developer since August 2020, but the road that led me to the profession has been anything but smooth.
 ---
 
 I’ve been working as a software developer since August 2020, but the road that led me to the profession has been anything but smooth. Below you will find a candid chronicle of my history. Hopefully it’ll help you gain a better understanding of who I am, and what motivates me.
