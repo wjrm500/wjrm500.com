@@ -88,7 +88,7 @@
 [data-toy='pawnfork'] { --phone: 508px; --wide: 603px; }
 [data-toy='soccer-simulation'] { --phone: 497px; --wide: 538px; }
 [data-toy='streetscape'] { --phone: 607px; --wide: 319px; }
-[data-toy='terraken'] { --phone: 477px; --wide: 580px; }
+[data-toy='terraken'] { --phone: 566px; --wide: 669px; }
 [data-toy='wordlewise'] { --phone: 480px; --wide: 480px; }
 .toy button,
 .toy input {
@@ -523,13 +523,10 @@
   margin-inline: auto;
 }
 .t-bar {
-  display: none;
+  display: flex;
   align-items: center;
   justify-content: space-between;
   font-size: 0.95rem;
-}
-.on .t-bar {
-  display: flex;
 }
 .t-steps {
   display: flex;
@@ -553,10 +550,6 @@
 .t-app .toy-status {
   min-height: 2.5em;
   font: 600 clamp(1.15rem, 1.05rem + 0.6vw, 1.4rem) / 1.25 'Outfit Variable', system-ui, sans-serif;
-}
-.t-app:not(.on) .toy-status {
-  text-align: center;
-  text-wrap: balance;
 }
 .t-app .toy-status .yes {
   color: #256a4d;
@@ -597,10 +590,10 @@
 }
 .t-atlas {
   opacity: 0;
+  transition: opacity 0.2s;
 }
 .t-atlas.still {
   opacity: 1;
-  transition: opacity 0.2s;
 }
 .t-stage svg {
   fill: none;
@@ -617,6 +610,32 @@
 .t-name.right {
   fill: #0f3d2a;
   font-weight: 700;
+}
+.t-name.off {
+  fill: #a3306a;
+  font-weight: 700;
+}
+.t-off {
+  stroke: var(--wrong);
+  stroke-width: 2;
+  stroke-dasharray: 4 4;
+}
+.t-ring {
+  stroke: #d18f17;
+  stroke-width: 2.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: ring 1.8s ease-out infinite;
+}
+@keyframes ring {
+  from {
+    opacity: 0.9;
+  }
+  to {
+    opacity: 0;
+    transform: scale(4.5);
+  }
 }
 .t-cross {
   stroke: #1f2d24;
@@ -679,9 +698,6 @@
   font: 600 1rem 'Outfit Variable', system-ui, sans-serif;
   text-decoration: underline;
   text-underline-offset: 0.2em;
-}
-.t-app:not(.on) .t-unsure {
-  display: none;
 }
 
 /* Hobkin: the bell and its light, moving as they do on hobkin.co.uk. */

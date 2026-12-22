@@ -5,7 +5,6 @@ import NAMES from './data/terraken.json';
 
 // Two of Terraken's cards on its own globe. The names are in the order the globe numbers countries, from 1.
 const RAD = Math.PI / 180;
-const TAU = 2 * Math.PI;
 const HOME = { name: 'London', country: 'United Kingdom', lon: -0.13, lat: 51.51 };
 /** How far off a flick can be and still pass, in degrees, as in the app. */
 const PASS = 22.5;
@@ -19,10 +18,13 @@ const MAPS: { lon: number; lat: number; across: number; ask: Place[] }[] = [
   { lon: -60, lat: -22, across: 78, ask: [['Bolivia', -64.7, -16.7], ['Paraguay', -58.4, -23.3], ['Colombia', -73, 3.9], ['Peru', -74.4, -9.2], ['Uruguay', -56, -32.8], ['Ecuador', -78.4, -1.4], ['Guyana', -58.9, 4.8]] },
   { lon: 103, lat: 22, across: 82, ask: [['Mongolia', 103, 46.8], ['Myanmar', 96.5, 21.2], ['Thailand', 101, 15.2], ['Vietnam', 106, 16.5], ['Nepal', 84, 28.2], ['Laos', 103.5, 18.6], ['Kyrgyzstan', 74.6, 41.4]] },
 ];
+// Far enough from London to be off the close-up a flick starts on. As in the app, only places whose way on a
+// flat map is about their true way: Delhi or New York would mark down anyone who pictures the map.
 const FLICKS: [...Place, country: string][] = [
-  ['Reykjavik', -21.94, 64.15, 'Iceland'], ['New York', -74.01, 40.71, 'United States'], ['Tokyo', 139.69, 35.68, 'Japan'],
-  ['Cape Town', 18.42, -33.92, 'South Africa'], ['Moscow', 37.62, 55.76, 'Russia'], ['Delhi', 77.21, 28.61, 'India'],
-  ['Buenos Aires', -58.38, -34.6, 'Argentina'], ['Cairo', 31.24, 30.04, 'Egypt'], ['Singapore', 103.82, 1.35, 'Singapore'], ['Lagos', 3.38, 6.52, 'Nigeria'],
+  ['Reykjavik', -21.94, 64.15, 'Iceland'], ['Tromsø', 18.96, 69.65, 'Norway'], ['Helsinki', 24.94, 60.17, 'Finland'],
+  ['Athens', 23.73, 37.98, 'Greece'], ['Cairo', 31.24, 30.04, 'Egypt'], ['Nairobi', 36.82, -1.29, 'Kenya'],
+  ['Cape Town', 18.42, -33.92, 'South Africa'], ['Lagos', 3.38, 6.52, 'Nigeria'], ['Marrakesh', -7.99, 31.63, 'Morocco'],
+  ['Dakar', -17.45, 14.69, 'Senegal'], ['Rio de Janeiro', -43.17, -22.9, 'Brazil'],
 ];
 // The app's colours for a known country, one still being met, the answer and a wrong pick.
 const KNOWN: RGB = [58, 128, 72], MET: RGB = [245, 188, 82], ANSWER: RGB = [45, 138, 95], WRONG: RGB = [230, 160, 193], PICKED: RGB = [209, 143, 23];
@@ -87,7 +89,7 @@ function play(root: HTMLElement, globe: Globe) {
   }
   const home = (): View => ({ lam: HOME.lon * RAD, phi: 38 * RAD, t: 0, zoom: Math.min(w, tall) / 2 - 6, cx: w / 2, cy: tall / 2 });
   let flight = 0;
-  function fly(to: View, ms: number, after = () => {}) {
+  function fly(to: View, ms: number, after = () => {}, during = (_: number) => {}) {
     cancelAnimationFrame(flight);
     const from = view;
     const turn = wrap(to.lam - from.lam);
@@ -99,6 +101,7 @@ function play(root: HTMLElement, globe: Globe) {
       if (x === 1) view = to;
       flying = x < 1;
       draw();
+      during(x);
       if (x < 1) flight = requestAnimationFrame(step);
       else after();
     };
@@ -176,7 +179,6 @@ function play(root: HTMLElement, globe: Globe) {
     ink.replaceChildren();
     paint = new Map();
     globe.paint(paint);
-    root.querySelector('.t-app')!.classList.add('on');
     marks();
     deck[results.length]!();
   }
@@ -244,6 +246,7 @@ function play(root: HTMLElement, globe: Globe) {
     button('Confirm', false);
     giveUp = () => { chosen = 0; answer(); };
     refit = () => { view = frame(); ink.replaceChildren(); draw(); };
+    hands = {};
     fly(frame(), view.t === 1 ? 900 : 1500, () => {
       let aim: [number, number] = [w / 2, tall / 2];
       hands = {
@@ -259,7 +262,6 @@ function play(root: HTMLElement, globe: Globe) {
         },
       };
     });
-    hands = {};
   }
 
   function flickCard([target, lon, lat, country]: (typeof FLICKS)[number]) {
@@ -270,106 +272,103 @@ function play(root: HTMLElement, globe: Globe) {
     stage.setAttribute('aria-label', `Flick from ${HOME.name} the way ${target} lies, or turn the line with the arrow keys and press Enter.`);
     unsure.style.visibility = '';
     button('Flick anywhere on the map', false);
-    // London in the middle, and as close in as still shows the whole way there.
-    const frame = () => {
-      let [dx, dy] = [0.35, 0.35];
-      for (let i = 1; i <= 20; i++) {
-        const [x, y] = along(truth.bearing, (truth.far * i) / 20);
-        dx = Math.max(dx, Math.abs(wrap(x - HOME.lon * RAD)));
-        dy = Math.max(dy, Math.abs(merc(y) - merc(HOME.lat * RAD)));
-      }
-      return flat(HOME.lon, HOME.lat, Math.min((w / 2 - 30) / dx, (tall / 2 - 30) / dy, w / 0.9));
+    // Close in on London, with the place itself well off the map: the question is which way, not where.
+    const close = () => flat(HOME.lon, HOME.lat, Math.max(w, tall) / (20 * RAD));
+    // Then out to the globe with London facing you, where every way out of it is a straight line. For
+    // a nearer place it stops closer in, with the globe filling the square.
+    const far = Math.sin(truth.far);
+    const out = (): View => {
+      const whole = Math.min(w, tall) / 2 - 10;
+      return { ...flat(HOME.lon, HOME.lat, far < 0.45 ? Math.hypot(w, tall) / 2 + 6 : whole), t: 0 };
     };
-    const middle = () => [w / 2, tall / 2] as const;
-    const dot = () => s('circle', { cx: middle()[0], cy: middle()[1], r: 6.5, class: 't-start' });
-    const tip = (bearing: number, r: number) => [middle()[0] + r * Math.sin(bearing * RAD), middle()[1] - r * Math.cos(bearing * RAD)] as const;
-    const path = (bearing: number, far: number, kind: string) => {
-      let d = '';
-      let before = 0;
-      for (let i = 0; i <= 60; i++) {
-        const [lon2, lat2] = along(bearing, (far * i) / 60);
-        const [x, y] = place(lon2, lat2, view);
-        // The far side of the world comes round to the other edge of the map: lift the pen.
-        d += `${i && Math.abs(x - before) < (TAU * view.zoom) / 2 ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`;
-        before = x;
-      }
-      return [s('path', { d, class: 't-halo' }), s('path', { d, class: kind })];
+    const tip = (bearing: number, r: number) => [w / 2 + r * Math.sin(bearing * RAD), tall / 2 - r * Math.cos(bearing * RAD)] as const;
+    const line = (bearing: number, r: number, look: string) => {
+      const [x2, y2] = tip(bearing, r);
+      return ['t-halo', look].map((kind) => s('line', { x1: w / 2, y1: tall / 2, x2, y2, class: kind }));
     };
+    const dot = () => s('circle', { cx: w / 2, cy: tall / 2, r: 6.5, class: 't-start' });
+    const from = () => [s('circle', { cx: w / 2, cy: tall / 2, r: 7, class: 't-ring' }), dot(), label(HOME.name, w / 2, tall / 2 + 26)];
+    const reach = () => Math.min(w, tall) / 2 - 14;
     let aim: number | null = null;
-    const line = (bearing: number, r: number) => {
-      const [x, y] = tip(bearing, r);
-      const ends = { x1: middle()[0], y1: middle()[1], x2: x, y2: y };
-      ink.replaceChildren(s('line', { ...ends, class: 't-halo' }), s('line', { ...ends, class: 't-ink' }), dot());
-    };
-    const spotName = (bearing: number, x: number, y: number) => [x, y + (Math.cos(bearing * RAD) > 0 ? -12 : 24)] as const;
+    const pointing = (bearing: number, r: number) => ink.replaceChildren(...line(bearing, r, 't-ink'), dot());
+
+    // The name goes past the end of the line, or to its side where the map stops first.
+    const beside = (x: number, y: number) => (Math.cos(truth.bearing * RAD) > 0 ? [x, y - 14] : y + 25 < tall - 8 ? [x, y + 25] : [x + target.length * 4.2 + 16, y]) as [number, number];
     const land = (bearing: number | null) => {
-      const off = bearing === null ? 180 : Math.abs(((bearing - truth.bearing + 540) % 360) - 180);
-      const right = off <= PASS;
-      const [x, y] = place(lon * RAD, lat * RAD, view);
-      const parts: SVGElement[] = [...path(truth.bearing, truth.far, 't-true')];
-      if (bearing !== null) parts.push(...path(bearing, truth.far, right ? 't-flown right' : 't-flown'));
-      parts.push(s('circle', { cx: x, cy: y, r: 6, class: 't-answer' }), dot(), label(target, ...spotName(truth.bearing, x, y), 'right'));
-      let line = `${target} is ${(Math.round((truth.far * 6371) / 10) * 10).toLocaleString('en-GB')} km that way.`;
-      if (bearing !== null) {
-        const [lon2, lat2] = along(bearing, truth.far);
-        const where = globe.country(lon2, lat2);
-        line = right ? `${Math.round(off)}° off. ${line}` : `${Math.round(off)}° off. You’d have landed ${where ? `in ${the(NAMES[where - 1]!)}` : 'at sea'}.`;
-        if (!right) {
-          const [x2, y2] = place(lon2, lat2, view);
-          parts.push(s('circle', { cx: x2, cy: y2, r: 5.5, class: 't-landed' }));
+      const turned = bearing === null ? 180 : ((bearing - truth.bearing + 540) % 360) - 180;
+      const off = Math.round(Math.abs(turned));
+      const right = Math.abs(turned) <= PASS;
+      const show = () => {
+        const long = far * view.zoom;
+        const [x, y] = tip(truth.bearing, long);
+        const parts: SVGElement[] = line(truth.bearing, long, 't-true');
+        if (bearing !== null) {
+          const [x2, y2] = tip(bearing, long);
+          parts.push(...line(bearing, long, right ? 't-flown right' : 't-flown'));
+          if (!right) {
+            const [[ax, ay], [bx, by], [tx, ty]] = [tip(truth.bearing, 40), tip(bearing, 40), tip(truth.bearing + turned / 2, 60)];
+            parts.push(s('path', { d: `M${ax} ${ay}A40 40 0 0 ${turned > 0 ? 1 : 0} ${bx} ${by}`, class: 't-off' }), label(`${off}°`, tx, ty + 5, 'off'), s('circle', { cx: x2, cy: y2, r: 5.5, class: 't-landed' }));
+          }
         }
+        ink.replaceChildren(...parts, s('circle', { cx: x, cy: y, r: 6, class: 't-answer' }), dot(), label(target, ...beside(x, y), 'right'));
+      };
+      globe.paint(new Map([[number(country), ANSWER]]));
+      draw();
+      show();
+      refit = () => { view = out(); draw(); show(); };
+      const km = (Math.round((truth.far * 6371) / 10) * 10).toLocaleString('en-GB');
+      let words = `${target} is ${km} km that way.`;
+      if (bearing !== null && right) words = `${off}° off. ${words}`;
+      else if (bearing !== null) {
+        const where = globe.country(...along(bearing, truth.far));
+        words = `${off}° off. You’d have landed ${where ? `in ${the(NAMES[where - 1]!)}` : 'at sea'}.`;
       }
-      ink.replaceChildren(...parts);
-      verdict(right, line, country);
+      verdict(right, words, country);
     };
-    const fire = () => {
-      if (aim === null) return;
-      const bearing = aim;
+    // The line runs on, straight, the way it was sent, while the map falls away behind it.
+    const fire = (bearing: number | null, r: number) => {
       hands = {};
       giveUp = () => {};
-      const began = performance.now();
-      const step = (now: number) => {
-        const x = calm() ? 1 : Math.min(1, (now - began) / 600);
-        const gone = 1 - (1 - x) ** 2;
-        ink.replaceChildren(...path(bearing, truth.far * Math.max(0.05, gone), 't-ink'), dot());
-        if (x < 1) requestAnimationFrame(step);
-        else land(bearing);
-      };
-      step(began);
-    };
-    giveUp = () => land(null);
-    refit = () => { view = frame(); ink.replaceChildren(dot()); draw(); };
-    fly(frame(), 1100, () => {
-      let from: [number, number] | null = null;
-      let pulled = 0;
-      const reach = Math.min(w, tall) / 2 - 14;
       ink.replaceChildren(dot());
+      fly(out(), 1500, () => land(bearing), (x) => {
+        if (bearing === null) return;
+        const edge = lerp(r, Math.max(r, reach()), 1 - (1 - Math.min(1, x * 4)) ** 2);
+        pointing(bearing, lerp(edge, far * out().zoom, ease(Math.max(0, (x - 0.25) / 0.75))));
+      });
+    };
+    giveUp = () => fire(null, 0);
+    refit = () => { view = close(); ink.replaceChildren(...from()); draw(); };
+    hands = {};
+    fly(close(), 1100, () => {
+      let start: [number, number] | null = null;
+      let pulled = 0;
+      ink.replaceChildren(...from());
       hands = {
-        down(x, y) { from = [x, y]; aim = null; pulled = 0; },
+        down(x, y) { start = [x, y]; aim = null; pulled = 0; },
         move(x, y) {
-          if (!from) return;
-          const [dx, dy] = [x - from[0], y - from[1]];
+          if (!start) return;
+          const [dx, dy] = [x - start[0], y - start[1]];
           pulled = Math.hypot(dx, dy);
           if (pulled < 4) return;
           aim = (Math.atan2(dx, -dy) / RAD + 360) % 360;
-          line(aim, Math.min(reach, pulled * 2));
+          pointing(aim, Math.min(reach(), pulled * 2));
         },
         up() {
-          from = null;
-          if (pulled >= 16) fire();
-          else ink.replaceChildren(dot());
+          if (!start) return;
+          start = null;
+          if (pulled >= 16 && aim !== null) fire(aim, Math.min(reach(), pulled * 2));
+          else ink.replaceChildren(...from());
         },
         key(e) {
           if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
             aim = ((aim ?? 0) + (e.key === 'ArrowLeft' ? -5 : 5) + 360) % 360;
-            line(aim, reach);
-          } else if (e.key === 'Enter' && aim !== null) fire();
+            pointing(aim, reach());
+          } else if (e.key === 'Enter' && aim !== null) fire(aim, reach());
           else return false;
           return true;
         },
       };
     });
-    hands = {};
   }
 
   // ---------- pointer, keys and size ----------
@@ -399,6 +398,8 @@ function play(root: HTMLElement, globe: Globe) {
     if (onScreen && !turning && stage.dataset.mode === 'globe') turn();
   }).observe(stage);
 
+  kind.textContent = 'Six cards';
+  marks();
   say.textContent = 'Give it a spin, or start from home and work outwards.';
   unsure.style.visibility = 'hidden';
   button(`Start from the ${HOME.country}`, true, start);
