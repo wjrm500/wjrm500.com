@@ -21,14 +21,15 @@ const { title, description = SITE_DESCRIPTION, image, bands = false, style } = A
 // Shown when a link is pasted into a chat. A screenshot of the home page, retaken by hand.
 const share = image ?? (await getImage({ src: shareCard, width: 1200, format: 'jpeg' })).src;
 const fullTitle = title ? `${title} – ${SITE_TITLE}` : SITE_TITLE;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+// `build.format: 'file'` puts the file's name in the pathname: /index.html, /articles.html.
+const path = Astro.url.pathname.replace(/(?<=^\/)index\.html$|\.html$/, '');
+const canonical = new URL(path, Astro.site);
 const nav = [
   { href: '/apps', label: 'Projects' },
   { href: '/articles', label: 'Articles' },
   { href: '/developer-story', label: 'Story' },
   { href: '/links', label: 'Links' },
 ];
-const path = Astro.url.pathname.replace(/\.html$/, '');
 ---
 
 <!doctype html>
