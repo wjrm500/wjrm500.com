@@ -43,7 +43,7 @@ const projects = (await getProjects()).filter((p) => p.data.posts.includes(post.
     </div>
   </article>
 
-  {projects.length > 0 && <ProjectTiles projects={projects} />}
+  {projects.length > 0 && <ProjectTiles projects={projects} heading="h2" />}
 
   {comments.length > 0 && (
     <section class="comments">
