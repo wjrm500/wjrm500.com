@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import Made from './Made.astro';
 import Mark from './Mark.astro';
 import { projectStyle, type Project } from '../lib';
 
@@ -17,7 +18,7 @@ const { projects } = Astro.props;
         <a href={`/apps/${p.id}`} style={projectStyle(p)}>
           {shot && <span class="shot"><Image src={shot.src} alt="" width={420} densities={[1, 2]} /></span>}
           <Mark project={p} />
-          <span class="tile-words"><h3>{p.data.name}</h3><p>{p.data.line}</p></span>
+          <span class="tile-words"><h3>{p.data.name}</h3><p>{p.data.line}</p><Made made={p.data.made} /></span>
         </a>
       </li>
     );

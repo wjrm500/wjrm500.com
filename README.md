@@ -48,7 +48,7 @@ Pages that aren't posts (Links, Developer story, Catan) live in `src/content/pag
 
 ## Projects
 
-Each project is a folder in `src/content/projects/`, served at `/apps/<folder name>`. The front matter holds its name, one-line description, link, dates, colours, screenshots and the posts about it; the text below is the description on its page. `order` decides where it comes: the first three get a full-width band on the home page.
+Each project is a folder in `src/content/projects/`, served at `/apps/<folder name>`. The front matter holds its name, one-line description, link, dates, how far AI was used (`made`), colours, screenshots and the posts about it; the text below is the description on its page, ending with “How it was made”. `order` decides where it comes: the first three get a full-width band on the home page.
 
 A project has two more parts:
 

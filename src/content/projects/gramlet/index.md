@@ -4,6 +4,7 @@ line: 'A territory-control word game: claim a letter, spell a word, repeat.'
 order: 1
 status: live
 years: 2022 – now
+made: By hand, then with AI
 url: https://gramlet.co.uk
 more:
   - { label: Gramlet Kids, url: https://kids.gramlet.co.uk }
@@ -19,3 +20,7 @@ posts:
 ---
 
 Modes include Volt, a five-round sprint on an 8x8 grid; Timeless, a daily puzzle with a global leaderboard; and VoltArena, real-time head-to-head matches against a friend or one of five Grambots. Built with React, Node.js and SQLite.
+
+## How it was made
+
+Gramlet began in 2022 as [Anagramageddon](/apps/anagramageddon), a smaller game written by hand. Most of the app you see now was built in 2026 with Claude, Anthropic’s AI, including the live matches and the Grambots. Claude writes most of the code, and Will decides what the game does and how it plays.

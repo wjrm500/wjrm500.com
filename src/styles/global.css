@@ -97,6 +97,10 @@ h4 {
   line-height: 1.05;
   margin: 2rem 0 1.5rem;
 }
+.page-intro {
+  max-width: 38rem;
+  margin: 0 0 2.5rem;
+}
 main.column .page-title {
   margin-top: 0;
 }
@@ -447,6 +451,22 @@ main:has(> .who:last-child, > .next-project:last-child) + .site-footer {
   margin: 0.35rem 0 0;
   font: 0.95rem/1.4 var(--text);
   opacity: 0.9;
+}
+.made {
+  display: inline-block;
+  padding: 0.1rem 0.6rem;
+  border: 1px solid color-mix(in srgb, currentColor 55%, transparent);
+  border-radius: 99px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.years .made {
+  margin-left: 0.6rem;
+}
+.tiles .made {
+  margin-top: 0.5rem;
+  color: var(--muted);
 }
 .links {
   display: flex;

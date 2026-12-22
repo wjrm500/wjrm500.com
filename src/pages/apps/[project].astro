@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Made from '../../components/Made.astro';
 import Mark from '../../components/Mark.astro';
 import PostList from '../../components/PostList.astro';
 import ProjectLinks from '../../components/ProjectLinks.astro';
@@ -15,7 +16,7 @@ export async function getStaticPaths() {
 }
 
 const { project, next } = Astro.props;
-const { name, line, years, status, playNote, shots, posts: slugs } = project.data;
+const { name, line, years, made, status, playNote, shots, posts: slugs } = project.data;
 const { Content } = await render(project);
 const posts = (await getPosts()).filter((p) => slugs.includes(p.id));
 const missing = slugs.filter((s) => !posts.some((p) => p.id === s));
@@ -28,7 +29,7 @@ if (missing.length) throw new Error(`${project.id} lists posts that do not exist
       <div class="band-words">
         <h1><ProjectName project={project} /></h1>
         <p class="line">{line}</p>
-        <p class="years">{years}{status === 'retired' && ', retired'}</p>
+        <p class="years">{years}{status === 'retired' && ', retired'}<Made made={made} /></p>
         <ProjectLinks project={project} />
       </div>
       {hasToy(project.id) && <Toy id={project.id} name={name} note={playNote} />}

@@ -39,6 +39,8 @@ const projects = defineCollection({
       order: z.number(),
       status: z.enum(['live', 'download', 'retired']),
       years: z.string(),
+      // Shown wherever the project is. Before AI means before December 2022, when Will started using it.
+      made: z.enum(['Built before AI', 'By hand, then with AI', 'Built with some AI help', 'Built with AI']),
       url: z.string().optional(),
       urlLabel: z.string().optional(),
       more: z.array(z.object({ label: z.string(), url: z.string() })).default([]),
