@@ -1,11 +1,14 @@
 import { h, s, shuffle, status } from './lib/el';
 
-// The standard 19-hex island: four each of wood, wheat and sheep, three each of brick and ore, one desert.
-const LAND = ['Wood', 'Wood', 'Wood', 'Wood', 'Wheat', 'Wheat', 'Wheat', 'Wheat', 'Sheep', 'Sheep', 'Sheep', 'Sheep', 'Brick', 'Brick', 'Brick', 'Ore', 'Ore', 'Ore', 'Desert'];
+// The standard 19-hex island, with the app's names for things. Its hexagons, their colours (toys.css)
+// and numbers that grow with the odds of rolling them all follow the app's own drawing code.
+const LAND = [...Array(4).fill('Lumber'), ...Array(4).fill('Grain'), ...Array(4).fill('Wool'), ...Array(3).fill('Brick'), ...Array(3).fill('Ore'), 'Desert'] as string[];
 const TOKENS = [2, 3, 3, 4, 4, 5, 5, 6, 6, 8, 8, 9, 9, 10, 10, 11, 11, 12];
 const ROWS = [3, 4, 5, 4, 3];
 const R = 40;
 const W = Math.sqrt(3) * R;
+/** How many of the 36 throws of two dice give a number. */
+const pips = (n: number) => 6 - Math.abs(7 - n);
 const DIE = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
 
 export default function mount(root: HTMLElement) {
@@ -31,8 +34,8 @@ export default function mount(root: HTMLElement) {
         const corners = Array.from({ length: 6 }, (_, k) => [x + R * Math.sin((k * Math.PI) / 3), y - R * Math.cos((k * Math.PI) / 3)].map((v) => v.toFixed(1)).join(',')).join(' ');
         const node = s('g', { class: `c-hex ${kind.toLowerCase()}`, style: `--i:${i}` },
           s('polygon', { points: corners }),
-          s('text', { x, y: y - 14, class: 'c-land' }, kind),
-          ...(token ? [s('circle', { cx: x, cy: y + 8, r: 13 }), s('text', { x, y: y + 13.5, class: `c-token${token === 6 || token === 8 ? ' hot' : ''}` }, String(token))] : []));
+          s('text', { x, y: y + (token ? 14 : 4), class: 'c-land' }, kind),
+          ...(token ? [s('text', { x, y: y - 4, style: `font-size:${(10.5 * Math.sqrt(pips(token))).toFixed(1)}px` }, String(token)), s('text', { x, y: y + 25, class: 'c-pips' }, '·'.repeat(pips(token)))] : []));
         svg.append(node);
         hexes.push({ land: kind, token, node });
       }

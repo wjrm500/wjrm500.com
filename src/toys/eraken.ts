@@ -25,7 +25,10 @@ export default function mount(root: HTMLElement) {
   const say = status();
   const pair = h('div', { class: 'e-pair' });
   const go = h('button', { type: 'button', class: 'toy-go', onclick: () => next() }, 'Next');
-  root.append(say, pair, go);
+  const count = h('span', { class: 'e-count' });
+  root.append(
+    h('p', { class: 'e-brand' }, h('b', {}, 'Eraken'), ' · The Cold War, 1945–91'),
+    h('div', { class: 'e-card' }, h('p', { class: 'e-eyebrow' }, h('span', {}, 'New'), 'In order', count), h('p', { class: 'e-ask' }, 'Which came first?'), pair, h('div', { class: 'e-foot' }, say, go)));
 
   let deck: typeof EVENTS = [];
   let round = 0;
@@ -35,7 +38,8 @@ export default function mount(root: HTMLElement) {
     round++;
     const two = [deck.pop()!, deck.pop()!];
     const first = two[0]![1] < two[1]![1] ? two[0]! : two[1]!;
-    say.textContent = 'Which came first?';
+    say.textContent = '';
+    count.textContent = `${round} of ${ROUNDS}`;
     go.style.visibility = 'hidden';
     pair.replaceChildren(...two.map((event) => {
       const button = h('button', { type: 'button', onclick: () => {
@@ -43,11 +47,11 @@ export default function mount(root: HTMLElement) {
         if (ok) right++;
         for (const [i, b] of [...pair.querySelectorAll('button')].entries()) {
           b.disabled = true;
-          b.append(h('span', {}, two[i]![2]));
+          b.append(h('small', {}, two[i]![2]));
           if (two[i] === first) b.classList.add('yes');
         }
         if (!ok) button.classList.add('no');
-        say.textContent = `${ok ? 'Yes.' : 'The other one.'}${round === ROUNDS ? ` ${right} out of ${ROUNDS}.` : ''}`;
+        say.textContent = `${ok ? 'Right.' : 'The other one.'}${round === ROUNDS ? ` ${right} out of ${ROUNDS}.` : ''}`;
         go.textContent = round === ROUNDS ? 'Go again' : 'Next';
         go.style.visibility = '';
       } }, event[0]);

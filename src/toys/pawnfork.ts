@@ -2,20 +2,21 @@ import { h, status } from './lib/el';
 
 // Each answer is Stockfish 19's first choice for the position after a five-second search.
 const CARDS = [
-  { name: 'Two Knights Defence', fen: 'r1bqkb1r/ppp2ppp/2n2n2/3Pp1N1/2B5/8/PPPP1PPP/RNBQK2R b', move: 'c6a5', said: 'Na5, chasing the bishop.' },
+  { name: 'Two Knights Defence', fen: 'r1bqkb1r/ppp2ppp/2n2n2/3Pp1N1/2B5/8/PPPP1PPP/RNBQK2R b', move: 'c6a5', said: 'Na5 chases the bishop.' },
   { name: 'Philidor Defence', fen: 'rn1qkbnr/ppp2p1p/3p2p1/4p3/2B1P1b1/2N2N2/PPPP1PPP/R1BQK2R w', move: 'f3e5', said: 'Nxe5. If Black takes the queen, Bxf7+ and Nd5 is mate.' },
   { name: 'Englund Gambit', fen: 'r1b1kbnr/pppp1ppp/2n5/4P3/8/5N2/PqPBPPPP/RN1QKB1R w', move: 'b1c3', said: 'Nc3. Bc3 looks natural and loses to Bb4.' },
   { name: 'Damiano Defence', fen: 'rnbqkbnr/pppp2pp/5p2/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w', move: 'f3e5', said: 'Nxe5. If Black takes the knight, Qh5+ follows.' },
 ];
-const GLYPH: Record<string, string> = { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' };
+// The pieces are Pawnfork's own images.
+const PIECES = import.meta.glob<string>('./art/chess/*.webp', { eager: true, query: '?url', import: 'default' });
 const NAME: Record<string, string> = { k: 'king', q: 'queen', r: 'rook', b: 'bishop', n: 'knight', p: 'pawn' };
 
 export default function mount(root: HTMLElement) {
   const say = status();
   const board = h('div', { class: 'p-board', role: 'group', 'aria-label': 'Chess board' });
-  const go = h('button', { type: 'button', class: 'toy-go', onclick: () => { card = (card + 1) % CARDS.length; deal(); } }, 'Next opening');
+  const go = h('button', { type: 'button', class: 'toy-go', onclick: () => { card = (card + 1) % CARDS.length; deal(); } }, 'Next flashcard');
   const show = h('button', { type: 'button', class: 'toy-quiet', onclick: () => solve(false) }, 'Show me');
-  root.append(say, board, h('div', { class: 'toy-row' }, show, go));
+  root.append(h('div', { class: 'p-app' }, board, say, h('div', { class: 'toy-row' }, show, go)));
 
   let card = 0;
   let pieces = new Map<string, string>();
@@ -52,7 +53,7 @@ export default function mount(root: HTMLElement) {
     last = [a, b];
     from = '';
     solved = true;
-    say.textContent = `${found ? 'Yes: ' : ''}${said}`;
+    say.textContent = `${found ? 'Correct – you found the best move! ' : ''}${said}`;
     draw();
   }
   function tap(sq: string) {
@@ -61,7 +62,7 @@ export default function mount(root: HTMLElement) {
     else if (from) {
       if (from + sq === CARDS[card]!.move) return solve(true);
       from = '';
-      say.textContent = 'Not that one. Have another look.';
+      say.textContent = 'Not the best move. Have another look.';
     }
     draw();
   }
@@ -77,10 +78,10 @@ export default function mount(root: HTMLElement) {
       squares.push(h('button', {
         type: 'button',
         'data-sq': sq,
-        class: [(file + rank) % 2 ? 'dark' : '', sq === from && 'from', last.includes(sq) && 'last', p && (white ? 'white' : 'black')].filter(Boolean).join(' '),
+        class: [(file + rank) % 2 ? 'dark' : '', sq === from && 'from', last.includes(sq) && 'last', ].filter(Boolean).join(' '),
         'aria-label': p ? `${sq}, ${white ? 'white' : 'black'} ${NAME[p.toLowerCase()]}` : sq,
         onclick: () => tap(sq),
-      }, p ? GLYPH[p.toLowerCase()] + '\uFE0E' : ''));
+      }, p && h('img', { src: PIECES[`./art/chess/${white ? 'white' : 'black'}-${NAME[p.toLowerCase()]}.webp`], alt: '', draggable: 'false' })));
     }
     board.replaceChildren(...squares);
     if (focused) board.querySelector<HTMLElement>(`[data-sq="${focused}"]`)?.focus();

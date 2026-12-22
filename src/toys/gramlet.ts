@@ -1,8 +1,9 @@
 import { h, status } from './lib/el';
 import data from './data/gramlet.json';
+import MARLING from './art/marling.svg?raw';
 
 // Gramlet's own rules on a smaller board: start on the edge, claim a neighbour (diagonals count),
-// spell the best word you can from every letter you hold. Six letters or more earn a bonus.
+// spell a word from any of the letters you hold. Six letters or more earn a bonus.
 const SIZE = 5;
 const TURNS = 5;
 const words = new Set<string>();
@@ -13,6 +14,7 @@ const score = (word: string) => word.length + (word.length >= 6 ? 1 : 0);
 const near = (a: number, b: number) =>
   a !== b && Math.abs((a % SIZE) - (b % SIZE)) < 2 && Math.abs(Math.floor(a / SIZE) - Math.floor(b / SIZE)) < 2;
 const onEdge = (i: number) => i < SIZE || i >= SIZE * (SIZE - 1) || i % SIZE === 0 || i % SIZE === SIZE - 1;
+const points = (n: number) => `${n} point${n === 1 ? '' : 's'}`;
 
 export default function mount(root: HTMLElement) {
   let game = Math.floor(Math.random() * data.boards.length);
@@ -21,46 +23,61 @@ export default function mount(root: HTMLElement) {
   let played: { word: string; points: number }[] = [];
   let phase: 'start' | 'claim' | 'spell' | 'done' = 'start';
 
+  // Marling, who explains the first game in Gramlet, does the same here. `data-mood` picks his face.
+  const marling = h('div', { class: 'g-marling', 'aria-hidden': 'true' });
+  marling.innerHTML = MARLING;
   const say = status();
+  const more = h('p');
   const grid = h('div', { class: 'g-grid', role: 'group', 'aria-label': 'Letter grid' });
   const cells = Array.from({ length: SIZE * SIZE }, (_, i) => h('button', { type: 'button', onclick: () => claim(i) }));
   grid.append(...cells);
   const word = h('p', { class: 'g-word', 'aria-live': 'polite' });
-  const bank = h('div', { class: 'g-bank' });
+  const slots = Array.from({ length: TURNS + 1 }, (_, i) => h('button', { type: 'button', onclick: () => type(i) }));
+  const bank = h('div', { class: 'g-bank', role: 'group', 'aria-label': 'Your letters' }, ...slots);
   const submit = h('button', { type: 'button', class: 'toy-go', onclick: play }, 'Play word');
   const clear = h('button', { type: 'button', class: 'toy-quiet', onclick: () => { typed = []; draw(); } }, 'Clear');
   const skip = h('button', { type: 'button', class: 'toy-quiet', onclick: () => endTurn('') }, 'Skip');
   const again = h('button', { type: 'button', class: 'toy-go', onclick: next }, 'New grid');
-  const controls = h('div', { class: 'toy-row' }, submit, clear, skip, again);
+  const actions = h('div', { class: 'toy-row' }, submit, clear, skip, again);
   const list = h('ol', { class: 'g-played' });
-  const rules = h('ol', { class: 'g-rules' },
-    h('li', {}, 'Claim a letter next to one of yours.'),
-    h('li', {}, 'Spell a word from any letters you hold.'),
-    h('li', {}, 'Longer words score more. Five turns.'));
-  root.append(say, h('div', { class: 'g-table' }, grid, h('div', { class: 'g-side' }, rules, word, bank, controls, list)));
+  root.append(h('div', { class: 'g-table' }, grid,
+    h('div', { class: 'g-side' },
+      h('div', { class: 'g-guide' }, marling, h('div', { class: 'g-tip' }, say, more)),
+      h('div', { class: 'g-hand' }, word, bank, actions), list)));
 
   const board = () => data.boards[game]!;
   const letter = (i: number) => board().letters[i]!;
   const total = () => played.reduce((sum, p) => sum + p.points, 0);
+  function tip(mood: string, title: string, body: string) {
+    marling.dataset.mood = mood;
+    say.textContent = title;
+    more.textContent = body;
+  }
 
   function claim(i: number) {
     if (phase === 'start' && onEdge(i)) {
       held = [i];
       phase = 'claim';
-      say.textContent = 'Now claim a letter next to it.';
+      tip('point', 'Now claim a letter next to it', 'Diagonals count, and each one unlocks more of the grid.');
     } else if (phase === 'claim' && !held.includes(i) && held.some((x) => near(x, i))) {
       held.push(i);
       phase = 'spell';
-      say.textContent = `Turn ${played.length + 1} of ${TURNS}. Spell the longest word you can.`;
+      tip('happy', `Turn ${played.length + 1} of ${TURNS}: spell a word`, 'Use any of the letters you hold. Longer words score more.');
     }
+    draw();
+  }
+
+  function type(i: number) {
+    if (phase !== 'spell' || i < 0 || i >= held.length || typed.includes(i)) return;
+    typed.push(i);
     draw();
   }
 
   function play() {
     const w = typed.map((i) => letter(held[i]!)).join('');
-    if (w.length < 2) say.textContent = 'Words need at least two letters.';
-    else if (played.some((p) => p.word === w)) say.textContent = `You’ve already played ${w.toUpperCase()}.`;
-    else if (!words.has(w)) say.textContent = `${w.toUpperCase()} isn’t in this grid’s word list. No penalty.`;
+    if (w.length < 2) tip('think', 'Two letters or more', 'Tap the tiles you hold to spell.');
+    else if (played.some((p) => p.word === w)) tip('think', `You’ve played ${w.toUpperCase()}`, 'Each word counts once.');
+    else if (!words.has(w)) tip('think', `No ${w.toUpperCase()} in this grid’s list`, 'No harm done. Try another.');
     else return endTurn(w);
     typed = [];
     draw();
@@ -70,10 +87,8 @@ export default function mount(root: HTMLElement) {
     played.push({ word: w, points: w ? score(w) : 0 });
     typed = [];
     phase = played.length === TURNS ? 'done' : 'claim';
-    say.textContent =
-      phase === 'done'
-        ? `${total()} out of a possible ${board().best}.`
-        : `${w ? `${w.toUpperCase()}, ${score(w)} points. ` : ''}Claim another letter.`;
+    if (phase === 'done') tip('cheer', `${total()} out of a possible ${board().best}`, 'The real grid is 8x8, with a new one every day.');
+    else tip(w.length > 3 ? 'cheer' : w ? 'happy' : 'think', w ? `${w.toUpperCase()}: ${points(score(w))}` : 'Skipped', 'Claim another letter next to any of yours.');
     draw();
   }
 
@@ -83,39 +98,47 @@ export default function mount(root: HTMLElement) {
     typed = [];
     played = [];
     phase = 'start';
-    say.textContent = 'Tap any letter on the edge to start.';
+    tip('point', 'Tap a letter on the edge to start', 'Each letter you claim unlocks the letters next to it.');
     draw();
   }
 
+  // Tiles stay in the page and are only relabelled, so the keyboard never loses its place. For the
+  // same reason a tile that can't be used is marked with aria-disabled and not disabled outright.
+  function set(tile: HTMLButtonElement, text: string, look: string, ready: boolean, name: string) {
+    tile.textContent = text;
+    tile.className = look;
+    tile.setAttribute('aria-disabled', String(!ready));
+    tile.setAttribute('aria-label', name);
+    tile.tabIndex = ready || tile === document.activeElement ? 0 : -1;
+  }
   function draw() {
+    grid.classList.toggle('active', phase === 'start' || phase === 'claim');
     cells.forEach((cell, i) => {
       const mine = held.includes(i);
       const reachable = held.some((x) => near(x, i));
       const seen = phase === 'done' || onEdge(i) || mine || reachable;
       const open = phase === 'start' ? onEdge(i) : phase === 'claim' && !mine && reachable;
-      cell.textContent = seen ? letter(i).toUpperCase() : '';
-      cell.className = [mine && 'mine', !seen && 'fog', open && 'open'].filter(Boolean).join(' ');
-      cell.disabled = !open;
-      cell.setAttribute('aria-label', seen ? `${letter(i).toUpperCase()}${mine ? ', yours' : ''}` : 'Hidden letter');
+      set(cell, seen ? letter(i) : '🔒', mine ? 'mine' : !seen ? 'fog' : open ? 'open' : '', open, seen ? `${letter(i).toUpperCase()}${mine ? ', yours' : ''}` : 'Hidden letter');
     });
-    word.textContent = typed.map((i) => letter(held[i]!)).join('').toUpperCase();
-    word.hidden = phase !== 'spell';
-    bank.replaceChildren(
-      ...held.map((cell, i) =>
-        h('button', {
-          type: 'button',
-          disabled: phase !== 'spell' || typed.includes(i),
-          onclick: () => { typed.push(i); draw(); },
-        }, letter(cell).toUpperCase()),
-      ),
-    );
+    slots.forEach((slot, i) => {
+      const has = i < held.length;
+      const ready = has && phase === 'spell' && !typed.includes(i);
+      set(slot, has ? letter(held[i]!) : '', !has ? 'empty' : ready || phase !== 'spell' ? '' : 'used', ready, has ? letter(held[i]!).toUpperCase() : 'Empty slot');
+    });
+    word.textContent = typed.map((i) => letter(held[i]!)).join('') || (phase === 'spell' ? 'Tap your tiles' : '');
+    word.classList.toggle('waiting', !typed.length);
+    word.hidden = actions.hidden = !held.length || (phase === 'claim' && !played.length);
     for (const b of [submit, clear, skip]) b.hidden = phase !== 'spell';
-    rules.hidden = played.length > 0 || phase === 'spell';
     again.hidden = phase !== 'done';
     list.replaceChildren(
-      ...played.map((p) => h('li', {}, h('span', {}, p.word ? p.word.toUpperCase() : 'Skipped'), h('b', {}, String(p.points)))),
+      ...played.map((p) => h('li', {}, h('span', {}, p.word || 'skipped'), h('b', {}, String(p.points)))),
     );
   }
 
+  root.addEventListener('keydown', (e) => {
+    if (phase !== 'spell' || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === 'Backspace') { typed.pop(); draw(); }
+    else if (/^[a-z]$/i.test(e.key)) type(held.findIndex((cell, i) => letter(cell) === e.key.toLowerCase() && !typed.includes(i)));
+  });
   next();
 }
