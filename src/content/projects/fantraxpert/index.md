@@ -1,7 +1,7 @@
 ---
 name: FantraXpert
 line: A fantasy football adviser that forecasts every player’s points and says who to pick up, who to drop and who to start.
-order: 4
+order: 3
 status: private
 years: 2023 – now
 era: now
