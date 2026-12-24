@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import Pile from '../components/Pile.astro';
+import AppGrid from '../components/AppGrid.astro';
 import PostList from '../components/PostList.astro';
 import ProjectBand from '../components/ProjectBand.astro';
 import Eras from '../components/Eras.astro';
@@ -20,7 +20,7 @@ const current = projects.filter((p) => p.data.status !== 'retired');
         <h1>{SITE_TITLE}</h1>
         <p>{SITE_DESCRIPTION}</p>
       </div>
-      <Pile projects={current} />
+      <AppGrid projects={projects} />
     </div>
   </header>
 

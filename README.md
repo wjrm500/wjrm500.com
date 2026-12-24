@@ -54,7 +54,7 @@ The home page and `/apps` sort the projects by `era`: `before` AI (up to Decembe
 
 A project has two more parts:
 
-- **Its own artwork**, in its folder: `mark` is a logo or a recognisable object, square with a clear background, and `wordmark` is its lettering if it has some. The mark goes in the pile on the home page that you can pick up and throw. Both come from the project itself, never drawn for this site.
+- **Its own artwork**, in its folder: `mark` is a logo or a recognisable object, square with a clear background, and `wordmark` is its lettering if it has some. The mark, on the project’s `ground` colour, is its icon on the home page. Both come from the project itself, never drawn for this site.
 - **A toy**, in `src/toys/<folder name>.ts`: a small version to play on the page, built from the project's own artwork and colours (`src/styles/toys.css`). It exports one function that fills an element. Leave the file out and the page just has no toy.
 
 Only public things go here, unless Will asks for a private app by name. Then it has `status: private`, no link, and nothing about who uses it. The repository is public too, so the same goes for comments.

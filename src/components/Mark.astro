@@ -9,7 +9,7 @@ interface Props {
 }
 const { project, eager = false } = Astro.props;
 const { mark } = project.data;
-// The home page shows these at up to 141px and tilts them, which softens a picture with no pixels to spare.
+// None is shown wider than about 160px.
 ---
 
-{mark && <Image class="mark" src={mark} alt="" widths={[320, 640]} sizes="200px" quality={90} loading={eager ? 'eager' : 'lazy'} draggable="false" />}
+{mark && <Image class="mark" src={mark} alt="" widths={[320, 640]} sizes="160px" quality={90} loading={eager ? 'eager' : 'lazy'} />}

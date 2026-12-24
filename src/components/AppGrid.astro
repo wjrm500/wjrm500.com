@@ -1,0 +1,20 @@
+---
+// The projects as a grid of app icons, each project's mark on its own colour, with the rest behind
+// a last square of their own.
+import Mark from './Mark.astro';
+import { projectStyle, type Project } from '../lib';
+
+interface Props {
+  projects: Project[];
+}
+const { projects } = Astro.props;
+// Eleven and the last square fill the grid's four columns.
+const shown = projects.slice(0, 11);
+---
+
+<nav class="app-grid" aria-label="Projects">
+  {shown.map((p) => (
+    <a href={`/apps/${p.id}`} style={projectStyle(p)}><span class="icon"><Mark project={p} eager /></span>{p.data.name}</a>
+  ))}
+  <a href="/apps"><span class="icon rest" aria-hidden="true">+{projects.length - shown.length}</span>All projects</a>
+</nav>
