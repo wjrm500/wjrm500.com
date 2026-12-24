@@ -451,6 +451,8 @@ main:has(> .who:last-child, > .next-project:last-child) + .site-footer {
 .band-shots img {
   width: min(100%, 18.75rem);
   height: auto;
+  /* Some apps share the band's colour, and an unframed form would look like one to fill in. */
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
   border-radius: 0.75rem;
 }
 @media (max-width: 899px) {

@@ -1,7 +1,7 @@
 ---
 name: Fettle
 line: A personal trainer for food and exercise that gets in touch first.
-order: 7
+order: 6
 status: private
 years: '2026'
 era: now
