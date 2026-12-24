@@ -7,8 +7,10 @@ import { projectStyle, type Project } from '../lib';
 interface Props {
   projects: Project[];
   heading?: 'h2' | 'h3';
+  /** Leave out how each was made, where the heading above already says. */
+  sorted?: boolean;
 }
-const { projects, heading: Heading = 'h3' } = Astro.props;
+const { projects, heading: Heading = 'h3', sorted = false } = Astro.props;
 ---
 
 <ul class="tiles">
@@ -17,9 +19,9 @@ const { projects, heading: Heading = 'h3' } = Astro.props;
     return (
       <li>
         <a href={`/apps/${p.id}`} style={projectStyle(p)}>
-          {shot && <span class="shot"><Image src={shot.src} alt="" width={420} densities={[1, 2]} /></span>}
+          <span class="shot">{shot ? <Image src={shot.src} alt="" width={420} densities={[1, 2]} /> : <Mark project={p} />}</span>
           <Mark project={p} />
-          <div class="tile-words"><Heading>{p.data.name}</Heading><p>{p.data.line}</p><Made made={p.data.made} /></div>
+          <div class="tile-words"><Heading>{p.data.name}</Heading><p>{p.data.line}</p><Made project={p} sorted={sorted} /></div>
         </a>
       </li>
     );

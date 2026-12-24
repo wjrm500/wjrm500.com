@@ -1,9 +1,15 @@
 ---
-// Whether a project was built before AI coding tools or with them, as a small label.
+// Small labels under a project: how it was made, and whether you can use it.
+import { ERAS, STATUS, type Project } from '../lib';
+
 interface Props {
-  made: string;
+  project: Project;
+  /** The page is already sorted by how things were made, so say only what that leaves out. */
+  sorted?: boolean;
 }
-const { made } = Astro.props;
+const { project, sorted = false } = Astro.props;
+const { era, began, status } = project.data;
+const labels = [!sorted && ERAS.find((e) => e.id === era)!.label, began, sorted && STATUS[status]].filter(Boolean);
 ---
 
-<span class="made">{made}</span>
+{labels.map((l) => <span class="made">{l}</span>)}

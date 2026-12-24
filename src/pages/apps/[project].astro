@@ -8,7 +8,8 @@ import PostList from '../../components/PostList.astro';
 import ProjectLinks from '../../components/ProjectLinks.astro';
 import ProjectName from '../../components/ProjectName.astro';
 import Toy from '../../components/Toy.astro';
-import { getPosts, getProjects, hasToy, projectStyle } from '../../lib';
+import Twice from '../../components/Twice.astro';
+import { getPosts, getProjects, hasToy, projectStyle, STATUS } from '../../lib';
 
 export async function getStaticPaths() {
   const projects = await getProjects();
@@ -16,7 +17,7 @@ export async function getStaticPaths() {
 }
 
 const { project, next } = Astro.props;
-const { name, line, years, made, status, playNote, shots, posts: slugs } = project.data;
+const { name, line, years, status, playNote, shots, posts: slugs } = project.data;
 const { Content } = await render(project);
 const posts = (await getPosts()).filter((p) => slugs.includes(p.id));
 const missing = slugs.filter((s) => !posts.some((p) => p.id === s));
@@ -29,7 +30,7 @@ if (missing.length) throw new Error(`${project.id} lists posts that do not exist
       <div class="band-words">
         <h1><ProjectName project={project} /></h1>
         <p class="line">{line}</p>
-        <p class="years">{years}{status === 'retired' && ', retired'}<Made made={made} /></p>
+        <p class="years">{years}{STATUS[status] && `, ${STATUS[status].toLowerCase()}`}{' '}<Made project={project} /></p>
         <ProjectLinks project={project} />
       </div>
       {hasToy(project.id) && <Toy id={project.id} name={name} note={playNote} />}
@@ -39,6 +40,8 @@ if (missing.length) throw new Error(`${project.id} lists posts that do not exist
   <div class="column">
     <div class="prose"><Content /></div>
   </div>
+
+  {project.data.twice && <section class="wide block"><h2>Then and now</h2><Twice project={project} /></section>}
 
   {shots.length > 0 && (
     <div class="wide shots">

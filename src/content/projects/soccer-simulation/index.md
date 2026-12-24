@@ -1,10 +1,10 @@
 ---
 name: Soccer Simulation
 line: A web app that allows you to run football simulations.
-order: 5
+order: 11
 status: live
 years: 2021 – now
-made: Built before AI
+era: before
 url: https://soccer-sim.wjrm500.com
 mark: ./mark.webp
 colours: { ground: '#000000', ink: '#ffffff', accent: '#9932cc', onAccent: '#ffffff' }

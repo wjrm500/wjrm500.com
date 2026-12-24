@@ -52,6 +52,9 @@
 [data-app='anagramageddon'] {
   --name: 400 1em/1 Impact, 'Haettenschweiler', 'Arial Narrow Bold', sans-serif;
 }
+[data-app='planit'] .lettering {
+  height: 1.9em;
+}
 [data-app='eraken'] :is(h1, h2) {
   font-variation-settings: 'wdth' 75;
   text-transform: uppercase;

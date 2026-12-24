@@ -1,10 +1,10 @@
 ---
 name: Eraken
 line: Learn history by what happened.
-order: 7
+order: 8
 status: live
 years: '2026'
-made: Built with AI
+era: now
 url: https://eraken.wjrm500.com
 mark: ./mark.webp
 colours: { ground: '#edf0f2', ink: '#18212b', accent: '#1d5f7a', onAccent: '#ffffff' }

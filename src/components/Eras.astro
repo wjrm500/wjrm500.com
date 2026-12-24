@@ -1,0 +1,25 @@
+---
+// Every project under how it was made: before AI, with its help, and now.
+import Mark from './Mark.astro';
+import { ERAS, type Project } from '../lib';
+
+interface Props {
+  projects: Project[];
+}
+const { projects } = Astro.props;
+// Oldest first, to read as a story from left to right.
+const eras = [...ERAS].reverse();
+---
+
+<div class="eras">
+  {eras.map((e) => (
+    <section class={`era era-${e.id}`}>
+      <h3>{e.title}</h3>
+      <p class="when">{e.when}</p>
+      <p>{e.how}</p>
+      <ul>
+        {projects.filter((p) => p.data.era === e.id).map((p) => <li><a href={`/apps/${p.id}`}><Mark project={p} />{p.data.name}</a></li>)}
+      </ul>
+    </section>
+  ))}
+</div>

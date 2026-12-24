@@ -1,10 +1,10 @@
 ---
 name: Pawnfork
 line: An app for memorising chess openings.
-order: 8
+order: 12
 status: download
 years: '2022'
-made: Built before AI
+era: before
 url: /wp-content/uploads/2022/08/Pawnfork.zip
 urlLabel: Download Pawnfork (zip)
 mark: ./mark.webp

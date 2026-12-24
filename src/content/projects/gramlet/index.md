@@ -4,12 +4,18 @@ line: 'A territory-control word game: claim a letter, spell a word, repeat.'
 order: 1
 status: live
 years: 2022 – now
-made: By hand, then with AI
+era: now
+began: First version by hand, 2022
 url: https://gramlet.co.uk
 more:
   - { label: Gramlet Kids, url: https://kids.gramlet.co.uk }
 mark: ./mark.webp
 wordmark: ./wordmark.png
+twice:
+  first: Anagramageddon, 2022
+  project: anagramageddon
+  then: Written by hand. Two to four people take turns on one screen, and most of the game was a single 200-line script.
+  now: Written mostly by Claude. Players meet online for live matches, a daily puzzle has a global leaderboard, and there are Grambots to play when nobody else is about.
 colours: { ground: '#0f0f1a', ink: '#ffffff', accent: '#2de2b0', onAccent: '#0f0f1a' }
 playNote: A small version, five turns on a 5x5 grid. The real one is 8x8 and has eight.
 shots:

@@ -1,10 +1,10 @@
 ---
 name: Catan
 line: You know the board game Catan? It’s like that, but a digital version.
-order: 9
+order: 13
 status: download
 years: 2021 – 2022
-made: Built before AI
+era: before
 url: /wp-content/uploads/2022/03/wjrm500_Catan.zip
 urlLabel: Download Catan (zip)
 more:

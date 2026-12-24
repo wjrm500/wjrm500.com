@@ -10,7 +10,7 @@ interface Props {
   project: Project;
 }
 const { project } = Astro.props;
-const { name, line, years, made, playNote } = project.data;
+const { name, line, years, playNote } = project.data;
 ---
 
 <section class="band" data-app={project.id} style={projectStyle(project)}>
@@ -18,7 +18,7 @@ const { name, line, years, made, playNote } = project.data;
     <div class="band-words">
       <h2><a href={`/apps/${project.id}`}><ProjectName project={project} /></a></h2>
       <p class="line">{line}</p>
-      <p class="years">{years}<Made made={made} /></p>
+      <p class="years">{years}{' '}<Made project={project} /></p>
       <ProjectLinks project={project} about />
     </div>
     <Toy id={project.id} name={name} note={playNote} />

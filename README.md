@@ -48,14 +48,16 @@ Pages that aren't posts (Links, Developer story, Catan) live in `src/content/pag
 
 ## Projects
 
-Each project is a folder in `src/content/projects/`, served at `/apps/<folder name>`. The front matter holds its name, one-line description, link, dates, how far AI was used (`made`), colours, screenshots and the posts about it; the text below is the description on its page, ending with “How it was made”. `order` decides where it comes: the first three get a full-width band on the home page.
+Each project is a folder in `src/content/projects/`, served at `/apps/<folder name>`. The front matter holds its name, one-line description, link, dates, which era it was made in (`era`), colours, screenshots and the posts about it; the text below is the description on its page, ending with “How it was made”. `order` decides where it comes: the first three get a full-width band on the home page.
+
+The home page and `/apps` sort the projects by `era`: `before` AI (up to December 2022), `with` its help (to the end of 2025) or `now` (Claude writes most of the code). The words for each are in `ERAS` in `src/lib.ts`. A project goes under the version you can use today, and `began` says if an earlier one was made by hand. `twice` sets the two versions side by side.
 
 A project has two more parts:
 
 - **Its own artwork**, in its folder: `mark` is a logo or a recognisable object, square with a clear background, and `wordmark` is its lettering if it has some. The mark goes in the pile on the home page that you can pick up and throw. Both come from the project itself, never drawn for this site.
 - **A toy**, in `src/toys/<folder name>.ts`: a small version to play on the page, built from the project's own artwork and colours (`src/styles/toys.css`). It exports one function that fills an element. Leave the file out and the page just has no toy.
 
-Only public things go here. The repository is public too, so a private app shouldn't be in a comment either.
+Only public things go here, unless Will asks for a private app by name. Then it has `status: private`, no link, and nothing about who uses it. The repository is public too, so the same goes for comments.
 
 The toys use some outside data, stored in `src/toys/`: Terraken's globe, drawn from [Natural Earth](https://www.naturalearthdata.com) (public domain), the country outlines on its maps, thinned from the same source, a word list for Gramlet's eight small boards (cut down from the `word-list` npm package), and six images made by Streetscape from [OpenStreetMap](https://www.openstreetmap.org/copyright) data, which has to be credited wherever they appear.
 

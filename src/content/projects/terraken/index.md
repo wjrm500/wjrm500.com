@@ -4,7 +4,7 @@ line: Geography flashcards that start from your own country and work outwards.
 order: 2
 status: live
 years: '2026'
-made: Built with AI
+era: now
 url: https://terraken.wjrm500.com
 mark: ./mark.webp
 colours: { ground: '#eef3e8', ink: '#1f2d24', accent: '#2f7d5b', onAccent: '#ffffff' }
