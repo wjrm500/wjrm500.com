@@ -1,0 +1,30 @@
+---
+// One idea made twice, by hand and then with AI, side by side.
+import Mark from './Mark.astro';
+import { getProjects, type Project } from '../lib';
+
+interface Props {
+  project: Project;
+  /** Link the newer one's name, on any page but its own. */
+  link?: boolean;
+}
+const { project, link = false } = Astro.props;
+const { name, twice } = project.data;
+const first = twice?.project ? (await getProjects()).find((p) => p.id === twice.project) : undefined;
+if (twice?.project && !first) throw new Error(`${project.id} was made twice, but there is no project called ${twice.project}`);
+---
+
+{twice && (
+  <div class="twice">
+    <div>
+      <p class="when">Before AI</p>
+      <p class="which">{first ? <a href={`/apps/${first.id}`}><Mark project={first} />{twice.first}</a> : twice.first}</p>
+      <p>{twice.then}</p>
+    </div>
+    <div>
+      <p class="when">Now</p>
+      <p class="which">{link ? <a href={`/apps/${project.id}`}><Mark project={project} />{name}, 2026</a> : <><Mark project={project} />{name}, 2026</>}</p>
+      <p>{twice.now}</p>
+    </div>
+  </div>
+)}

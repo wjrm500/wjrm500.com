@@ -1,10 +1,10 @@
 ---
 name: Streetscape
 line: A web app that draws colour-coded images of the road network and terrain around any point in Great Britain.
-order: 4
+order: 10
 status: live
 years: '2025'
-made: Built with some AI help
+era: with
 url: https://streetscape.wjrm500.com
 mark: ./mark.webp
 wordmark: ./wordmark.webp

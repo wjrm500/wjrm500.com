@@ -1,0 +1,13 @@
+---
+// How the work on one long-running app changed, oldest first.
+import type { Project } from '../lib';
+
+interface Props {
+  project: Project;
+}
+const { stages = [] } = Astro.props.project.data;
+---
+
+<div class="stages">
+  {stages.map((s) => <div><p class="when">{s.when}</p><p>{s.how}</p></div>)}
+</div>

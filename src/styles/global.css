@@ -442,6 +442,22 @@ main:has(> .who:last-child, > .next-project:last-child) + .site-footer {
 [data-app='wordlewise'] .lettering {
   height: 1.8em;
 }
+.band-shots {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+  justify-content: center;
+}
+.band-shots img {
+  width: min(100%, 18.75rem);
+  height: auto;
+  border-radius: 0.75rem;
+}
+@media (max-width: 899px) {
+  .band-shots img + img {
+    display: none;
+  }
+}
 .band .line {
   max-width: 30rem;
   margin: 0.75rem 0 0;
@@ -462,10 +478,10 @@ main:has(> .who:last-child, > .next-project:last-child) + .site-footer {
   white-space: nowrap;
 }
 .years .made {
-  margin-left: 0.6rem;
+  margin: 0.2rem 0.35rem 0 0;
 }
 .tiles .made {
-  margin-top: 0.5rem;
+  margin: 0.5rem 0.35rem 0 0;
   color: var(--muted);
 }
 .links {
@@ -484,7 +500,7 @@ main:has(> .who:last-child, > .next-project:last-child) + .site-footer {
   padding-top: 1.5rem;
 }
 @media (min-width: 900px) {
-  .band .wide:has(.toy) {
+  .band .wide:has(.toy, .band-shots) {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
     align-items: start;
   }
@@ -596,9 +612,6 @@ main:has(> .who:last-child, > .next-project:last-child) + .site-footer {
 .tiles .mark {
   width: 3.5rem;
 }
-.tile-words:only-child {
-  grid-column: 1 / -1;
-}
 .tiles :is(h2, h3) {
   margin: 0;
   font: 700 1.15rem/1.25 var(--body);
@@ -637,6 +650,12 @@ main:has(> .who:last-child, > .next-project:last-child) + .site-footer {
     object-fit: cover;
     object-position: left top;
   }
+  /* No screenshot, so its logo stands in for one. */
+  .tiles .shot .mark {
+    width: auto;
+    height: 70%;
+    margin: 4.5% auto 0;
+  }
   .tiles .mark {
     margin-left: 1rem;
     width: 3rem;
@@ -644,9 +663,107 @@ main:has(> .who:last-child, > .next-project:last-child) + .site-footer {
   .tiles .tile-words {
     padding-right: 1rem;
   }
-  .tiles .tile-words:not(.mark + *) {
-    grid-column: 1 / -1;
-    padding: 1rem 1rem 0;
+}
+
+/* How things were made: before AI, with it, and now. */
+.when {
+  margin: 0;
+  color: var(--muted);
+  font: 600 1rem/1.4 var(--body);
+}
+h2 .when {
+  margin-left: 0.35rem;
+  white-space: nowrap;
+}
+.how {
+  max-width: var(--measure);
+  margin: 0 0 1.25rem;
+}
+.also {
+  margin: 1.25rem 0 0;
+}
+.eras-block {
+  padding-top: 0;
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+.eras,
+.stages,
+.twice {
+  display: grid;
+  gap: 1rem;
+}
+.era,
+.stages > div,
+.twice > div {
+  padding: 1.25rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.9rem;
+}
+.era h3,
+.again h3 {
+  margin: 0;
+  font: 400 1.5rem/1.2 var(--display);
+}
+.era p,
+.stages p,
+.twice p {
+  margin: 0 0 0.75rem;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+.stages p:last-child,
+.twice p:last-child {
+  margin-bottom: 0;
+}
+.era-now,
+.stages > div:last-child,
+.twice > div:last-child {
+  background: var(--shade);
+  border-color: var(--ink);
+}
+.era ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.era a,
+.twice .which,
+.twice .which a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: inherit;
+  font-weight: 700;
+}
+.era a {
+  min-height: 2.75rem;
+}
+.era .mark,
+.twice .mark {
+  width: 1.9rem;
+  flex: none;
+}
+.again {
+  margin-top: 2.5rem;
+}
+.again .how {
+  margin-top: 0.35rem;
+}
+.again .twice + .twice {
+  margin-top: 1.75rem;
+}
+@media (min-width: 760px) {
+  .twice {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (min-width: 960px) {
+  .eras,
+  .stages {
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 

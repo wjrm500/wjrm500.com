@@ -1,24 +1,42 @@
 ---
 import Base from '../layouts/Base.astro';
 import ProjectTiles from '../components/ProjectTiles.astro';
-import { getProjects } from '../lib';
+import Stages from '../components/Stages.astro';
+import Twice from '../components/Twice.astro';
+import { ERAS, getProjects } from '../lib';
 
 const projects = await getProjects();
-const groups = [
-  { status: 'live', title: 'Live now' },
-  { status: 'download', title: 'To download' },
-  { status: 'retired', title: 'Retired' },
-] as const;
+const staged = projects.filter((p) => p.data.stages);
+const twice = projects.filter((p) => p.data.twice);
 ---
 
-<Base title="Projects" description="Apps and games made by Will May, with small versions to play with." bands>
+<Base title="Projects" description="Apps and games made by Will May: by hand, with AI’s help, and now built by AI." bands>
   <div class="wide">
     <h1 class="page-title">Projects</h1>
-    <p class="page-intro">The older projects were written by hand, before tools like ChatGPT and Claude. The newer ones are built with AI. Each one says which, and its page tells you how it was made.</p>
-    {groups.map(({ status, title }) => (
-      <section class="block">
-        <h2>{title}</h2>
-        <ProjectTiles projects={projects.filter((p) => p.data.status === status)} />
+    <p class="page-intro">Making software in 2026 is nothing like making it in 2021. These are sorted by how they were made, latest first.</p>
+
+    {ERAS.map((e) => (
+      <section class="block" id={e.id}>
+        <h2>{e.title} <span class="when">{e.when}</span></h2>
+        <p class="how">{e.how}</p>
+        <ProjectTiles projects={projects.filter((p) => p.data.era === e.id)} sorted />
+        {e.id === 'with' && (
+          <p class="how also">Also from these years: <a href="/2023/03/28/my-first-chatgpt-assisted-app-and-the-future-of-software-development">QuickMontage</a>, the first app Will made with ChatGPT.</p>
+        )}
+        {e.id === 'now' && staged.map((p) => (
+          <div class="again">
+            <h3>One app, three ways of working</h3>
+            <p class="how"><a href={`/apps/${p.id}`}>{p.data.name}</a> has been going since 2023, so it shows the change in a single app.</p>
+            <Stages project={p} />
+          </div>
+        ))}
+        {e.id === 'now' && (
+          <div class="again">
+            <h3>Three ideas, made twice</h3>
+            <p class="how">The clearest way to see what changed. The second versions also had the first ones to learn from.</p>
+            {twice.map((p) => <Twice project={p} link />)}
+          </div>
+        )}
       </section>
     ))}
   </div>

@@ -30,7 +30,8 @@ their pieces and their toys are in README.md, "Projects".
 - Images live next to the post that uses them and are referenced relatively (`./image.png`) so
   Astro optimises them. Only non-image downloads go in `public/`.
 - The site and the repository are public. A project behind a password, or built for family, is not
-  listed, linked or mentioned anywhere in either.
+  listed, linked or mentioned anywhere in either, unless the maintainer asks for it by name. Then it
+  is `status: private`: what it does, with no link and nothing about who uses it.
 - An image line followed by an `_italic_` line in the same paragraph becomes a figure with a
   caption (`src/plugins/rehype-figure.mjs`).
 - `docker/nginx.conf` is the container's nginx; TLS and the domain are handled by the host nginx

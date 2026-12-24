@@ -1,10 +1,11 @@
 ---
 name: WordleWise
 line: A Wordle score tracker.
-order: 6
+order: 11
 status: live
 years: 2022 – now
-made: By hand, then with AI
+era: with
+began: First version by hand, 2022
 url: https://wordlewise.wjrm500.com
 mark: ./mark.webp
 wordmark: ./wordmark.png

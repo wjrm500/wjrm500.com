@@ -3,15 +3,14 @@ import Base from '../layouts/Base.astro';
 import Pile from '../components/Pile.astro';
 import PostList from '../components/PostList.astro';
 import ProjectBand from '../components/ProjectBand.astro';
-import ProjectTiles from '../components/ProjectTiles.astro';
+import Eras from '../components/Eras.astro';
 import { Content as Welcome } from '../content/pages/home/welcome.md';
 import { Content as Who } from '../content/pages/home/who.md';
 import { getPosts, getProjects, SITE_DESCRIPTION, SITE_TITLE } from '../lib';
 
 const posts = (await getPosts()).slice(0, 5);
-const projects = (await getProjects()).filter((p) => p.data.status !== 'retired');
-// The newest three get room to play in; the rest are a tap away.
-const [featured, rest] = [projects.slice(0, 3), projects.slice(3)];
+const projects = await getProjects();
+const current = projects.filter((p) => p.data.status !== 'retired');
 ---
 
 <Base bands>
@@ -21,19 +20,19 @@ const [featured, rest] = [projects.slice(0, 3), projects.slice(3)];
         <h1>{SITE_TITLE}</h1>
         <p>{SITE_DESCRIPTION}</p>
       </div>
-      <Pile projects={projects} />
+      <Pile projects={current} />
     </div>
   </header>
 
   <section class="welcome wide"><Welcome /></section>
 
-  {featured.map((p) => <ProjectBand project={p} />)}
-
-  <section class="wide block">
-    <h2>More to play with</h2>
-    <ProjectTiles projects={rest} />
-    <p class="onward"><a href="/apps">All projects</a></p>
+  <section class="wide block eras-block">
+    <h2>Before AI, with AI, and now</h2>
+    <Eras projects={projects} />
+    <p class="onward"><a href="/apps">See the difference it made</a></p>
   </section>
+
+  {current.slice(0, 4).map((p) => <ProjectBand project={p} />)}
 
   <section class="wide block">
     <h2>Latest articles</h2>

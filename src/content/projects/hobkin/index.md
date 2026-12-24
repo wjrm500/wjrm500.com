@@ -4,7 +4,7 @@ line: The reception bell for homes without a reception.
 order: 3
 status: live
 years: '2026'
-made: Built with AI
+era: now
 url: https://hobkin.co.uk
 mark: ./mark.webp
 colours: { ground: '#f3ede2', ink: '#14233a', accent: '#2f4a66', onAccent: '#fffdf9' }
