@@ -1,7 +1,7 @@
 ---
 name: Ligovia
 line: An invented football world that runs on the real calendar. Open it like a scores app and see who’s playing.
-order: 5
+order: 6
 status: live
 years: '2026'
 era: now

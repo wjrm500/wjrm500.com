@@ -52,6 +52,9 @@
 [data-app='anagramageddon'] {
   --name: 400 1em/1 Impact, 'Haettenschweiler', 'Arial Narrow Bold', sans-serif;
 }
+[data-app='fantraxpert'] .lettering {
+  height: 1.15em;
+}
 [data-app='planit'] .lettering {
   height: 1.9em;
 }

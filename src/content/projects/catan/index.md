@@ -1,7 +1,7 @@
 ---
 name: Catan
 line: You know the board game Catan? It’s like that, but a digital version.
-order: 13
+order: 14
 status: download
 years: 2021 – 2022
 era: before

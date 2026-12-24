@@ -1,10 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
 import ProjectTiles from '../components/ProjectTiles.astro';
+import Stages from '../components/Stages.astro';
 import Twice from '../components/Twice.astro';
 import { ERAS, getProjects } from '../lib';
 
 const projects = await getProjects();
+const staged = projects.filter((p) => p.data.stages);
 const twice = projects.filter((p) => p.data.twice);
 ---
 
@@ -19,8 +21,15 @@ const twice = projects.filter((p) => p.data.twice);
         <p class="how">{e.how}</p>
         <ProjectTiles projects={projects.filter((p) => p.data.era === e.id)} sorted />
         {e.id === 'with' && (
-          <p class="how also">Also from these years: <a href="/2023/03/28/my-first-chatgpt-assisted-app-and-the-future-of-software-development">QuickMontage</a>, the first app Will made with ChatGPT, and <a href="/2025/10/27/fantraxpert-a-fantasy-football-data-dashboard">FantraXpert</a>.</p>
+          <p class="how also">Also from these years: <a href="/2023/03/28/my-first-chatgpt-assisted-app-and-the-future-of-software-development">QuickMontage</a>, the first app Will made with ChatGPT.</p>
         )}
+        {e.id === 'now' && staged.map((p) => (
+          <div class="again">
+            <h3>One app, three ways of working</h3>
+            <p class="how"><a href={`/apps/${p.id}`}>{p.data.name}</a> has been going since 2023, so it shows the change in a single app.</p>
+            <Stages project={p} />
+          </div>
+        ))}
         {e.id === 'now' && (
           <div class="again">
             <h3>Three ideas, made twice</h3>

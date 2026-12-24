@@ -8,6 +8,7 @@ import PostList from '../../components/PostList.astro';
 import ProjectLinks from '../../components/ProjectLinks.astro';
 import ProjectName from '../../components/ProjectName.astro';
 import Toy from '../../components/Toy.astro';
+import Stages from '../../components/Stages.astro';
 import Twice from '../../components/Twice.astro';
 import { getPosts, getProjects, hasToy, projectStyle, STATUS } from '../../lib';
 
@@ -41,6 +42,7 @@ if (missing.length) throw new Error(`${project.id} lists posts that do not exist
     <div class="prose"><Content /></div>
   </div>
 
+  {project.data.stages && <section class="wide block"><h2>How the work changed</h2><Stages project={project} /></section>}
   {project.data.twice && <section class="wide block"><h2>Then and now</h2><Twice project={project} /></section>}
 
   {shots.length > 0 && (

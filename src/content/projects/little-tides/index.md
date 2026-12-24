@@ -1,7 +1,7 @@
 ---
 name: Little Tides
 line: An app for parents that shows when a baby is likely to reach each stage of early development.
-order: 7
+order: 8
 status: private
 years: '2026'
 era: now

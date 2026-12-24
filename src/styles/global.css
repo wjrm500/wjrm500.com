@@ -442,6 +442,22 @@ main:has(> .who:last-child, > .next-project:last-child) + .site-footer {
 [data-app='wordlewise'] .lettering {
   height: 1.8em;
 }
+.band-shots {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+  justify-content: center;
+}
+.band-shots img {
+  width: min(100%, 18.75rem);
+  height: auto;
+  border-radius: 0.75rem;
+}
+@media (max-width: 899px) {
+  .band-shots img + img {
+    display: none;
+  }
+}
 .band .line {
   max-width: 30rem;
   margin: 0.75rem 0 0;
@@ -484,7 +500,7 @@ main:has(> .who:last-child, > .next-project:last-child) + .site-footer {
   padding-top: 1.5rem;
 }
 @media (min-width: 900px) {
-  .band .wide:has(.toy) {
+  .band .wide:has(.toy, .band-shots) {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
     align-items: start;
   }
@@ -671,11 +687,13 @@ h2 .when {
   padding-bottom: clamp(2.5rem, 5vw, 4rem);
 }
 .eras,
+.stages,
 .twice {
   display: grid;
   gap: 1rem;
 }
 .era,
+.stages > div,
 .twice > div {
   padding: 1.25rem;
   border: 1px solid var(--rule);
@@ -687,15 +705,18 @@ h2 .when {
   font: 400 1.5rem/1.2 var(--display);
 }
 .era p,
+.stages p,
 .twice p {
   margin: 0 0 0.75rem;
   font-size: 1.05rem;
   line-height: 1.5;
 }
+.stages p:last-child,
 .twice p:last-child {
   margin-bottom: 0;
 }
 .era-now,
+.stages > div:last-child,
 .twice > div:last-child {
   background: var(--shade);
   border-color: var(--ink);
@@ -740,7 +761,8 @@ h2 .when {
   }
 }
 @media (min-width: 960px) {
-  .eras {
+  .eras,
+  .stages {
     grid-template-columns: repeat(3, 1fr);
   }
 }

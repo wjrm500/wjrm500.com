@@ -1,7 +1,7 @@
 ---
 name: WordleWise
 line: A Wordle score tracker.
-order: 10
+order: 11
 status: live
 years: 2022 – now
 era: with

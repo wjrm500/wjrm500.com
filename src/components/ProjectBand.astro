@@ -1,16 +1,18 @@
 ---
-// One project across the full width of the page in its own colours, with something to play.
+// One project across the full width of the page in its own colours, with something to play or, if it
+// has no toy, pictures of it.
+import { Image } from 'astro:assets';
 import Made from './Made.astro';
 import ProjectLinks from './ProjectLinks.astro';
 import ProjectName from './ProjectName.astro';
 import Toy from './Toy.astro';
-import { projectStyle, type Project } from '../lib';
+import { hasToy, projectStyle, STATUS, type Project } from '../lib';
 
 interface Props {
   project: Project;
 }
 const { project } = Astro.props;
-const { name, line, years, playNote } = project.data;
+const { name, line, years, playNote, shots, status } = project.data;
 ---
 
 <section class="band" data-app={project.id} style={projectStyle(project)}>
@@ -18,9 +20,11 @@ const { name, line, years, playNote } = project.data;
     <div class="band-words">
       <h2><a href={`/apps/${project.id}`}><ProjectName project={project} /></a></h2>
       <p class="line">{line}</p>
-      <p class="years">{years}{' '}<Made project={project} /></p>
+      <p class="years">{years}{STATUS[status] && `, ${STATUS[status].toLowerCase()}`}{' '}<Made project={project} /></p>
       <ProjectLinks project={project} about />
     </div>
-    <Toy id={project.id} name={name} note={playNote} />
+    {hasToy(project.id) ? <Toy id={project.id} name={name} note={playNote} /> : (
+      <div class="band-shots">{shots.slice(0, 2).map((s) => <Image src={s.src} alt={s.alt} width={300} densities={[1, 2]} />)}</div>
+    )}
   </div>
 </section>

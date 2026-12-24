@@ -46,6 +46,8 @@ const projects = defineCollection({
       began: z.string().optional(),
       // The same idea made by hand and again with AI, set side by side. `project` is the first one's folder.
       twice: z.object({ first: z.string(), project: z.string().optional(), then: z.string(), now: z.string() }).optional(),
+      // One app that has been through several ways of working, oldest first.
+      stages: z.array(z.object({ when: z.string(), how: z.string() })).optional(),
       url: z.string().optional(),
       urlLabel: z.string().optional(),
       more: z.array(z.object({ label: z.string(), url: z.string() })).default([]),
