@@ -50,7 +50,7 @@ Pages that aren't posts (Links, Developer story, Catan) live in `src/content/pag
 
 Each project is a folder in `src/content/projects/`, served at `/apps/<folder name>`. The front matter holds its name, one-line description, link, dates, which era it was made in (`era`), colours, screenshots and the posts about it; the text below is the description on its page, ending with “How it was made”. `order` decides where it comes: the first four get a full-width band on the home page, with its toy or, if it has none, its first two screenshots.
 
-The home page and `/apps` sort the projects by `era`: `before` AI (up to December 2022), `with` its help (to the end of 2025) or `now` (Claude writes most of the code). The words for each are in `ERAS` in `src/lib.ts`. A project goes under the version you can use today, and `began` says if an earlier one was made by hand. `twice` sets the two versions side by side. `stages` is for one app that has been through several ways of working.
+The home page and `/apps` sort the projects by `era`: `before` AI (up to December 2022), `with` its help (to the end of 2025) or `now` (Claude writes most of the code). The words for each are in `ERAS` in `src/lib.ts`. A project goes under the version you can use today, and `began` says if an earlier one was made another way. `twice` sets the two versions side by side. `stages` is for one app that has been through several ways of working.
 
 A project has two more parts:
 
