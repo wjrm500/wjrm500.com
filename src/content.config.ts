@@ -25,7 +25,7 @@ const pages = defineCollection({
   schema: z.object({ title: z.string(), description: z.string().optional() }),
 });
 
-// The things Will has made. Each gets a page at /apps/<folder>, a place in the pile on the home
+// The things Will has made. Each gets a page at /apps/<folder>, a place among the icons on the home
 // page and, if src/toys/<folder>.ts exists, a playable version. `mark` and `wordmark` are the
 // project's own artwork, never something drawn for this site.
 // Only list what is public. Something private goes in only when Will asks for it by name, as

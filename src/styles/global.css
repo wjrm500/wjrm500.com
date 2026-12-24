@@ -1,4 +1,4 @@
-/* A yellow tabletop for the projects to land on; everywhere else the site keeps quiet so that they
+/* Yellow behind the projects on the home page; everywhere else the site keeps quiet so that they
    stand out. A project's colours come from its front matter as --ground, --on-ground, --pop and
    --on-pop, and its type from toys.css as --name and --text. */
 :root {
@@ -226,18 +226,15 @@ main:has(> .who:last-child, > .next-project:last-child) + .site-footer {
   padding-block: 0.6rem;
 }
 
-/* Home: the title, and the pile of pieces tipped out beside or beneath it. */
+/* Home: the title, with the projects as app icons beside or beneath it. */
 .hero {
   background: var(--sun);
   color: var(--on-sun);
-  overflow: clip;
 }
 .hero .wide {
   display: grid;
-}
-.hero-words {
-  position: relative;
-  padding-top: clamp(0.5rem, 3vw, 2rem);
+  gap: 1.75rem 4rem;
+  padding-block: clamp(0.5rem, 3vw, 2rem) 2.25rem;
 }
 .hero h1 {
   margin: 0;
@@ -251,103 +248,61 @@ main:has(> .who:last-child, > .next-project:last-child) + .site-footer {
   font-size: 1.15rem;
   line-height: 1.35;
 }
-.pile {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-content: center;
-  gap: 1.5rem 1rem;
-  padding-block: 2rem;
+.app-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  /* The gaps close up first, so that the longest names stay under their own icons. */
+  gap: 1rem clamp(0.4rem, 12vw - 2rem, 0.9rem);
+  max-width: 34rem;
 }
-.pile a {
-  width: 6.5rem;
+.app-grid a {
   color: inherit;
+  font-size: clamp(0.78rem, 3.3vw, 0.95rem);
+  font-weight: 600;
+  line-height: 1.2;
   text-align: center;
   text-decoration: none;
-  font-size: 0.95rem;
-  line-height: 1.2;
 }
-.pile .mark {
-  width: 5rem;
-  margin: 0 auto 0.4rem;
-}
-.pile a:hover span {
+.app-grid a:hover {
   text-decoration: underline;
 }
-.pile.loose {
-  position: relative;
-  display: block;
-  height: clamp(17rem, 100svh - 24rem, 23rem);
-  margin-inline: calc(var(--gutter) * -1);
-  padding: 0;
-  cursor: pointer;
+.icon {
+  display: grid;
+  place-items: center;
+  margin-bottom: 0.4rem;
+  aspect-ratio: 1;
+  border-radius: 24%;
+  background: var(--ground);
+  /* Little Tides is almost the yellow behind it. */
+  box-shadow: 0 0 0 1px color-mix(in srgb, currentColor 16%, transparent);
 }
-.pile.loose a {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: calc(var(--r) * 2);
-  height: calc(var(--r) * 2);
-  border-radius: 50%;
-  touch-action: pan-y;
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-touch-callout: none;
-  cursor: grab;
-  will-change: transform;
+.icon .mark {
+  width: 74%;
 }
-.pile.loose a:active {
-  cursor: grabbing;
-}
-.pile.loose .mark {
-  width: 100%;
-  margin: 0;
-}
-/* The name shows while a piece is pointed at, focused or held. */
-.pile.loose span {
-  position: absolute;
-  left: 50%;
-  bottom: calc(100% + 0.3rem);
-  translate: -50% 0;
-  padding: 0.3rem 0.7rem;
-  border-radius: 0.5rem;
-  background: #20163a;
-  color: #fff;
-  font-weight: 600;
-  white-space: nowrap;
-  opacity: 0;
-  pointer-events: none;
-}
-.pile.loose a:is(:hover, :focus-visible, :active) {
-  z-index: 1;
-}
-.pile.loose a:is(:hover, :focus-visible, :active) span {
-  opacity: 1;
+.icon.rest {
+  background: none;
+  box-shadow: inset 0 0 0 2px currentColor;
+  font: 1.5rem/1 var(--display);
 }
 @media (min-width: 900px) {
   .hero .wide {
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-    max-width: none;
-    padding-right: 0;
-    padding-left: max(var(--gutter), (100vw - var(--wide)) / 2);
-  }
-  .pile:not(.loose) {
-    padding-right: max(var(--gutter), (100vw - var(--wide)) / 2);
-  }
-  .hero-words {
-    padding-block: clamp(2rem, 6vh, 4rem) 3.5rem;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: center;
+    padding-block: 2.5rem 3.5rem;
   }
   .hero h1 {
-    font-size: clamp(3.6rem, 5.6vw, 5.4rem);
+    font-size: clamp(3.6rem, 5.6vw, 4.6rem);
   }
   .hero-words p {
     margin-top: 1.25rem;
     font-size: 1.3rem;
   }
-  .pile.loose {
-    height: auto;
-    min-height: min(32rem, 100svh - 9rem);
-    margin: 0;
+  .app-grid {
+    gap: 1.4rem clamp(0.6rem, 4vw - 1.6rem, 1.6rem);
+    max-width: none;
+  }
+  .app-grid a {
+    font-size: clamp(0.85rem, 1.2vw, 0.95rem);
   }
 }
 
