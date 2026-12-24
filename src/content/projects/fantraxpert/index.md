@@ -5,6 +5,7 @@ order: 3
 status: private
 years: 2023 – now
 era: now
+began: First version with AI’s help, 2025
 stages:
   - when: '2023'
     how: Will built the database, and a first go at predicting players’ points, in just over three weeks. The predictions kept breaking.
