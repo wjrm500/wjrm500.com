@@ -23,3 +23,5 @@ It’s very cool but kind of difficult to explain, so probably best to just give
 ## How it was made
 
 The app was written by hand in Python, before AI coding tools. It goes back to football spreadsheets made in Excel around 2009. The match engine was rebuilt from scratch in 2020, and the web app was added between April and August 2021.
+
+In 2026 the same idea was started again with AI, as [Ligovia](/apps/ligovia).
